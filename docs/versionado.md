@@ -85,3 +85,14 @@ Después de las etapas y la revisión integral, se conservaron los archivos sele
 Un commit separado conserva el cierre de documentación. Esto sustituye el estado inicial «sin commit nuevo» como descripción actual; los apartados anteriores siguen documentando sus respectivos momentos. Main y los archivos previos del checkout original se preservan. No se creó una etiqueta, no se consultaron remotos ni se hizo push, merge o publicación.
 
 La guía vigente de revisión es [Portfolio claro y verde](claro-verde-review.md). Los límites externos que no se verificaron allí no se dan por completados al guardar commits.
+
+
+## Integración local autorizada con el main remoto — 13/12/2026
+
+La inspección de GitHub comprobó que main remoto estaba en `2c928de6dc7266f0f843ab36db0f5534c7ada243`, posterior a la base local `2422188`, con la publicación histórica de Family Utils. Vercel declaró ese mismo SHA para el despliegue productivo existente `dpl_HYtWtN4MYtwnWddnYiXz6TR66MJe` (READY, alias `ramirocosa.is-a.dev`). Es evidencia del despliegue anterior, no una publicación del rediseño ni una nueva etiqueta.
+
+Ramiro autorizó expresamente conciliar ese historial localmente, conservar el diseño/copia aprobados y mantener las doce capturas antiguas solo en respaldo e historial. Se ejecutó `git fetch --no-tags origin main`, sin cambiar main local ni los remotos, y se resolvieron los once conflictos de la simulación.
+
+Commit de integración: `48577c62a120f79a71ac9940c502367e0adc92eb`, con padres `091bf0d7d780a3e65a9ec6b390b5aa4ee2df5c0d` y `2c928de6dc7266f0f843ab36db0f5534c7ada243`. Su árbol coincide exactamente con el rediseño aprobado previo; las tres capturas sintéticas de Family Utils permanecen y las doce antiguas no se sirven en la vista local nueva. El historial remoto, incluido9b605cf, se conserva como ascendencia, sin restaurar su contenido público anterior.
+
+El respaldo de las doce imágenes y sus hashes está en `laburo/artifacts/portfolio-preparacion-integracion-2026-12-13`; el resultado y validaciones en `laburo/artifacts/portfolio-integracion-local-2026-12-13`. Main local y los archivos previos del checkout original se preservan. La autorización cubrió integración local: no se hizo push, merge en main, etiqueta o publicación. Un commit documental posterior registra este estado.

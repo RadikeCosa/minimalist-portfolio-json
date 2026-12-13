@@ -43,3 +43,10 @@ Ninguno de estos puntos autoriza envíos de mensajes, CV, postulaciones, push, m
 El trabajo está aislado en `feature/portfolio-claro-verde`. Main, las ramas históricas y los cambios previos del checkout original se preservan. Los respaldos por etapa viven en `/home/ramiro/dev/laburo/respaldos/`.
 
 El rediseño está conservado en el commit local `b4909e8` y los CV en `9239427`, ambos descendientes de `2422188`. El cierre documental se conserva en un commit separado. Estos commits no publican el sitio; no se integraron en main ni se enviaron al remoto. La autorización de publicar continúa pendiente.
+
+
+## Actualización posterior: historial remoto conciliado
+
+Ramiro autorizó la integración local. El merge `48577c6` incorpora la ascendencia del main remoto `2c928de` conservando exactamente el árbol aprobado de `091bf0d`; los once conflictos se resolvieron con el contenido ya revisado. Las doce imágenes históricas quedan en respaldo e historial y no se sirven en el nuevo sitio. Las tres capturas sintéticas aprobadas mantienen sus hashes.
+
+La compilación y validación estática de catorce rutas y la comprobación focal de Family Utils se repitieron tras el merge. No se repitió toda la auditoría de navegador: el árbol del merge es idéntico al ya auditado. El cierre siguiente solo cambia documentación. No hubo push, integración en main, etiquetas ni publicación.
