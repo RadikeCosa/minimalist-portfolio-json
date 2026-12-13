@@ -1,0 +1,322 @@
+{
+  "common": {
+    "name": "Ramiro Nicolás Cosa",
+    "location": "Neuquén, Argentina",
+    "phone": "+54 9 299 521-7189",
+    "email": "ramirocosa@gmail.com",
+    "github": "https://github.com/RadikeCosa",
+    "linkedin": "https://www.linkedin.com/in/ramicosa/"
+  },
+  "es": {
+    "headline": "Desarrollador web · Análisis e implementación técnica",
+    "profileTitle": "Perfil",
+    "profile": [
+      "Desarrollo aplicaciones y sitios web con TypeScript, React, Next.js y PostgreSQL. Desde 2020 me formo en desarrollo y construyo proyectos propios y trabajos para clientes, desde los flujos y las reglas de negocio hasta la implementación, las pruebas y la documentación.",
+      "Busco oportunidades en desarrollo web e implementación técnica. Mi experiencia en atención, coordinación y auditoría de servicios de salud aporta conocimiento de usuarios y procesos, que aplico en proyectos sanitarios y de otros sectores."
+    ],
+    "projectsTitle": "Proyectos seleccionados",
+    "projects": [
+      {
+        "title": "Juegos Familiares",
+        "context": "Proyecto propio",
+        "stack": "Next.js · TypeScript · Supabase · PostgreSQL",
+        "status": "Impostor y Tutti Frutti publicados · Requieren conexión a internet.",
+        "bullets": [
+          "Diseñé e implementé flujos para jugar en grupo desde distintos teléfonos.",
+          "Implementé validaciones de reglas y permisos mediante PostgreSQL, RLS y RPCs, con sincronización mediante Supabase Realtime.",
+          "Impostor se utilizó en más de 100 partidas familiares; la observación permitió ajustar textos y recorridos."
+        ],
+        "liveLabel": "Abrir juegos",
+        "caseUrl": "https://ramirocosa.is-a.dev/proyectos/juegos-familiares/",
+        "website": "https://juegos-familiares.vercel.app/",
+        "repository": "https://github.com/RadikeCosa/juegos-familiares"
+      },
+      {
+        "title": "Family Utils",
+        "context": "Proyecto propio",
+        "stack": "Next.js · TypeScript · PostgreSQL · Drizzle · Better Auth",
+        "status": "Plataforma familiar privada · Las herramientas familiares requieren autorización.",
+        "bullets": [
+          "Desarrollé herramientas para organizar tareas, comidas, compras y otras actividades familiares, con una navegación compartida.",
+          "Implementé autenticación, permisos en el servidor y controles de versión para detectar conflictos de edición en tareas."
+        ],
+        "liveLabel": "Abrir Family Utils",
+        "caseUrl": "https://ramirocosa.is-a.dev/proyectos/family-utils/",
+        "website": "https://family-utils-umber.vercel.app/"
+      },
+      {
+        "title": "Fira Estudio",
+        "context": "Trabajo independiente para un cliente",
+        "stack": "Next.js · TypeScript · Supabase · Playwright",
+        "status": "Catálogo web · Sin compras ni pagos online.",
+        "bullets": [
+          "Desarrollé el sitio a partir de la identidad visual del cliente y adapté el alcance inicial de tienda online a un catálogo.",
+          "Implementé variantes de productos, consultas por WhatsApp, metadatos y pruebas de navegación."
+        ],
+        "liveLabel": "Abrir catálogo",
+        "caseUrl": "https://ramirocosa.is-a.dev/proyectos/fira-estudio/",
+        "website": "https://fira-estudio-cyan.vercel.app/",
+        "repository": "https://github.com/RadikeCosa/fira-estudio"
+      },
+      {
+        "title": "Aplicación clínica para kinesiología domiciliaria",
+        "context": "Proyecto propio",
+        "stack": "Next.js · TypeScript · HAPI FHIR · FHIR R4 · Vitest · Playwright",
+        "status": "Entorno local con datos ficticios · Piloto con datos reales deshabilitado · Sin demo pública.",
+        "bullets": [
+          "Definí e implementé flujos de consultas, pacientes, tratamientos, visitas e informes desde mi práctica profesional.",
+          "Integré HAPI FHIR e implementé validaciones, controles de versión y reintentos identificados, con pruebas unitarias y de integración."
+        ],
+        "caseUrl": "https://ramirocosa.is-a.dev/proyectos/plataforma-clinica/",
+        "repository": "https://github.com/RadikeCosa/kinesiologia-clinica"
+      },
+      {
+        "title": "Web de kinesiología domiciliaria",
+        "context": "Proyecto complementario",
+        "stack": "Next.js · TypeScript · Tailwind CSS",
+        "status": "Sitio informativo público · Contacto por WhatsApp.",
+        "bullets": [
+          "Diseñé el contenido y el recorrido de orientación inicial e implementé mensajes de contacto según la situación elegida, metadatos y eventos de intención de contacto."
+        ],
+        "liveLabel": "Abrir sitio",
+        "caseUrl": "https://ramirocosa.is-a.dev/proyectos/landing-kinesiologia/",
+        "website": "https://kinesiologiaadomicilio.vercel.app/",
+        "repository": "https://github.com/RadikeCosa/kinesiologiaadomicilio"
+      }
+    ],
+    "skillsTitle": "Capacidades",
+    "skills": [
+      [
+        "Desarrollo web y datos",
+        "TypeScript, JavaScript, React, Next.js, HTML/CSS, PostgreSQL, Supabase y APIs REST."
+      ],
+      [
+        "Análisis e implementación",
+        "relevamiento de necesidades, flujos, estados, reglas de negocio, definición de alcance y documentación."
+      ],
+      [
+        "Pruebas y mantenimiento",
+        "Vitest, Playwright, pruebas unitarias y de recorridos, revisión de errores y Git."
+      ]
+    ],
+    "experienceTitle": "Experiencia",
+    "experience": [
+      {
+        "title": "Desarrollo independiente",
+        "period": "2020–actualidad",
+        "context": "Proyectos propios y trabajos para clientes, en paralelo con la actividad sanitaria.",
+        "bullets": [
+          "Análisis de necesidades, diseño de flujos, implementación web y modelado de datos.",
+          "Pruebas, documentación, despliegue y mantenimiento de proyectos."
+        ]
+      },
+      {
+        "title": "Coordinación, auditoría y procesos de salud",
+        "period": "2013–2024",
+        "context": "Alegra Salud y otros servicios de atención domiciliaria.",
+        "bullets": [
+          "Coordinación entre profesionales, pacientes, familias y equipos administrativos; revisión de prestaciones y necesidades documentales.",
+          "Participación en la creación conjunta de un área de cuidados paliativos."
+        ]
+      },
+      {
+        "title": "Práctica clínica y rehabilitación",
+        "period": "2004–actualidad",
+        "context": "Actividad independiente.",
+        "bullets": [
+          "Evaluación, planificación y seguimiento de tratamientos, registro de evolución y comunicación con pacientes y otros profesionales."
+        ]
+      }
+    ],
+    "educationTitle": "Formación",
+    "education": [
+      [
+        "Full Stack Open",
+        "Universidad de Helsinki. Inicio: 2025."
+      ],
+      [
+        "Testing de software y Quality Assurance",
+        "Egg / Argentina Programa, 2023."
+      ],
+      [
+        "Diplomatura en Programación Web Full Stack",
+        "Universidad Tecnológica Nacional, 2022."
+      ],
+      [
+        "Programación Full Stack",
+        "Egg / Argentina Programa, 2021–2022."
+      ],
+      [
+        "Programador Web Inicial / Front End Developer",
+        "Universidad Tecnológica Nacional, 2021."
+      ],
+      [
+        "Licenciatura en Kinesiología y Fisioterapia",
+        "Universidad Nacional de Córdoba, 1998–2003."
+      ]
+    ],
+    "languagesTitle": "Idiomas",
+    "languages": "Español nativo. Inglés: certificado EF SET C1 Advanced, obtenido en 2022, con evaluación de lectura y comprensión auditiva.",
+    "caseLabel": "Caso",
+    "sourceLabel": "Código",
+    "footer": "Ramiro Nicolás Cosa - CV",
+    "pdfTitle": "CV - Ramiro Nicolás Cosa",
+    "portfolio": "https://ramirocosa.is-a.dev/"
+  },
+  "en": {
+    "headline": "Web Developer · Process Analysis and Technical Implementation",
+    "profileTitle": "Profile",
+    "profile": [
+      "I build applications and websites with TypeScript, React, Next.js, and PostgreSQL. Since 2020, I have been studying web development and building projects of my own and for clients, from workflows and business rules through implementation, testing, and documentation.",
+      "I am looking for web development and technical implementation roles. My experience in patient care, coordination, and healthcare service review brings an understanding of users and processes that I apply to healthcare projects and work in other sectors."
+    ],
+    "projectsTitle": "Selected projects",
+    "projects": [
+      {
+        "title": "Family Games",
+        "context": "Personal project",
+        "stack": "Next.js · TypeScript · Supabase · PostgreSQL",
+        "status": "Impostor and Tutti Frutti are live · Internet connection required.",
+        "bullets": [
+          "Designed and implemented game flows for groups playing on separate phones.",
+          "Implemented rule and permission checks through PostgreSQL, RLS, and RPCs, with synchronization through Supabase Realtime.",
+          "Impostor has been used in more than 100 family games; observing those sessions informed improvements to wording and game flows."
+        ],
+        "liveLabel": "Open games",
+        "caseUrl": "https://ramirocosa.is-a.dev/en/projects/family-games/",
+        "website": "https://juegos-familiares.vercel.app/",
+        "repository": "https://github.com/RadikeCosa/juegos-familiares"
+      },
+      {
+        "title": "Family Utils",
+        "context": "Personal project",
+        "stack": "Next.js · TypeScript · PostgreSQL · Drizzle · Better Auth",
+        "status": "Private family platform · Family tools require authorization.",
+        "bullets": [
+          "Developed tools for organizing chores, meals, shopping, and other family activities through shared navigation.",
+          "Implemented authentication, server-side permissions, and version checks to detect concurrent edits to tasks."
+        ],
+        "liveLabel": "Open Family Utils",
+        "caseUrl": "https://ramirocosa.is-a.dev/en/projects/family-utils/",
+        "website": "https://family-utils-umber.vercel.app/"
+      },
+      {
+        "title": "Fira Estudio",
+        "context": "Independent client work",
+        "stack": "Next.js · TypeScript · Supabase · Playwright",
+        "status": "Web catalogue · No online purchases or payments.",
+        "bullets": [
+          "Built the website using the client’s visual identity and adapted the original online-store scope into a catalogue.",
+          "Implemented product variants, WhatsApp enquiries, metadata, and navigation tests."
+        ],
+        "liveLabel": "Open catalogue",
+        "caseUrl": "https://ramirocosa.is-a.dev/en/projects/fira-estudio/",
+        "website": "https://fira-estudio-cyan.vercel.app/",
+        "repository": "https://github.com/RadikeCosa/fira-estudio"
+      },
+      {
+        "title": "Clinical App for Home Physiotherapy",
+        "context": "Personal project",
+        "stack": "Next.js · TypeScript · HAPI FHIR · FHIR R4 · Vitest · Playwright",
+        "status": "Local environment with fictional data · Real-data pilot disabled · No public demo.",
+        "bullets": [
+          "Defined and implemented enquiry, patient, treatment, visit, and reporting flows around my professional practice.",
+          "Integrated HAPI FHIR and implemented validation, version checks, and retries with stable operation identities, supported by unit and integration tests."
+        ],
+        "caseUrl": "https://ramirocosa.is-a.dev/en/projects/clinical-platform/",
+        "repository": "https://github.com/RadikeCosa/kinesiologia-clinica"
+      },
+      {
+        "title": "Home Physiotherapy Website",
+        "context": "Additional project",
+        "stack": "Next.js · TypeScript · Tailwind CSS",
+        "status": "Public informational website · Contact through WhatsApp.",
+        "bullets": [
+          "Designed the content and initial guidance flow and implemented contact messages tailored to the selected situation, metadata, and contact-intent events."
+        ],
+        "liveLabel": "Open website",
+        "caseUrl": "https://ramirocosa.is-a.dev/en/projects/home-rehabilitation-landing/",
+        "website": "https://kinesiologiaadomicilio.vercel.app/",
+        "repository": "https://github.com/RadikeCosa/kinesiologiaadomicilio"
+      }
+    ],
+    "skillsTitle": "Skills",
+    "skills": [
+      [
+        "Web development and data",
+        "TypeScript, JavaScript, React, Next.js, HTML/CSS, PostgreSQL, Supabase, and REST APIs."
+      ],
+      [
+        "Analysis and implementation",
+        "needs analysis, workflows, states, business rules, scope definition, and documentation."
+      ],
+      [
+        "Testing and maintenance",
+        "Vitest, Playwright, unit and user-flow tests, debugging, and Git."
+      ]
+    ],
+    "experienceTitle": "Experience",
+    "experience": [
+      {
+        "title": "Independent development",
+        "period": "2020–present",
+        "context": "Personal projects and client work alongside healthcare practice.",
+        "bullets": [
+          "Needs analysis, workflow design, web implementation, and data modelling.",
+          "Testing, documentation, deployment, and project maintenance."
+        ]
+      },
+      {
+        "title": "Healthcare coordination and service review",
+        "period": "2013–2024",
+        "context": "Alegra Salud and other home care services.",
+        "bullets": [
+          "Coordinated professionals, patients, families, and administrative teams; reviewed service delivery and documentation needs.",
+          "Took part in the joint creation of a palliative care service area."
+        ]
+      },
+      {
+        "title": "Clinical practice and rehabilitation",
+        "period": "2004–present",
+        "context": "Independent practice.",
+        "bullets": [
+          "Assessment, treatment planning, follow-up, progress documentation, and communication with patients and other professionals."
+        ]
+      }
+    ],
+    "educationTitle": "Education and training",
+    "education": [
+      [
+        "Full Stack Open",
+        "University of Helsinki. Started in 2025."
+      ],
+      [
+        "Software Testing and Quality Assurance",
+        "Egg / Argentina Programa, 2023."
+      ],
+      [
+        "Diploma in Full Stack Web Programming",
+        "Universidad Tecnológica Nacional, 2022."
+      ],
+      [
+        "Full Stack Programming",
+        "Egg / Argentina Programa, 2021–2022."
+      ],
+      [
+        "Introductory Web Programmer / Front End Developer",
+        "Universidad Tecnológica Nacional, 2021."
+      ],
+      [
+        "Degree in Kinesiology and Physiotherapy",
+        "Universidad Nacional de Córdoba, 1998–2003."
+      ]
+    ],
+    "languagesTitle": "Languages",
+    "languages": "Spanish: native. English: EF SET C1 Advanced certificate, obtained in 2022, assessing reading and listening comprehension.",
+    "caseLabel": "Case study",
+    "sourceLabel": "Source",
+    "footer": "Ramiro Nicolás Cosa - CV",
+    "pdfTitle": "CV - Ramiro Nicolás Cosa",
+    "portfolio": "https://ramirocosa.is-a.dev/en/"
+  }
+}
