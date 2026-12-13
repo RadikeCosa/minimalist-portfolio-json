@@ -1,49 +1,60 @@
 ---
 layout: "../../../layouts/ProjectCaseLayout.astro"
-presentation: "product"
-title: "Home Rehabilitation Landing Page"
-description: "A website designed to make the first home physiotherapy enquiry easier in Neuquén, with initial guidance, local SEO, and WhatsApp contact."
+presentation: "editorial"
+title: "Home Physiotherapy Website"
+seoTitle: "Home Physiotherapy Website · Ramiro Nicolás Cosa"
+description: "A website explaining the home physiotherapy service in Neuquén and guiding visitors towards a first conversation on WhatsApp. I designed the content, enquiry flow, and implementation around my professional experience."
+seoDescription: "Building a home physiotherapy website for Neuquén with Next.js and TypeScript: content, initial guidance, local SEO, and WhatsApp contact."
 locale: "en"
 alternateUrl: "/proyectos/landing-kinesiologia/"
-role: "Web design, content, and implementation"
-status: "Public site · Live"
-stack:
-  - "Next.js 15"
-  - "React 19"
-  - "TypeScript"
-  - "Tailwind CSS 4"
+role: "My contribution: Web design, content, and implementation."
+status: "Public informational website · Contact through WhatsApp."
+stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"]
 website: "https://kinesiologiaadomicilio.vercel.app/"
-websiteLabel: "View site"
+websiteLabel: "Open website"
 repository: "https://github.com/RadikeCosa/kinesiologiaadomicilio"
+repositoryLabel: "View source"
 ---
 
-## A website designed to make the first enquiry easier
+## Explaining the service before first contact
 
-I designed and implemented the landing page around the service and the questions people often have before a first enquiry. Introducing the professional, location, and situations addressed helps visitors understand what home care offers and whether it makes sense to ask about their own case or a family member's.
+I organized the website around questions visitors may have before making an enquiry: who provides care, which area is covered, what services are offered, and how a first visit is arranged.
 
-<figure class="case-figure wide">
-  <a href="/case-studies/kinesiology-landing/cover-2026-09-27.webp"><img src="/case-studies/kinesiology-landing/cover-2026-09-27.webp" alt="Open a screenshot of the home physiotherapy landing page in Neuquén, introducing the professional and contact options." width="1440" height="1000" loading="lazy" decoding="async" /></a>
-  <figcaption>Introducing the service and professional. Public screenshot from September 2026; select to enlarge.</figcaption>
+The professional introduction, service descriptions, and contact options make that information available on phones and larger screens.
+
+<div class="case-capture-gallery">
+<figure>
+  <a href="/case-studies/kinesiology-landing/cover-2026-09-27.webp"><img src="/case-studies/kinesiology-landing/cover-2026-09-27.webp" alt="Home physiotherapy website homepage with a photograph of Ramiro Cosa, an introduction to the service in Neuquén, and links for contact and the care process." width="1440" height="1000" loading="lazy" decoding="async" /></a>
+  <figcaption>Introducing the professional, the service in Neuquén, and contact options.</figcaption>
 </figure>
+</div>
 
-<h2 class="landing-guidance-title">Guidance and contact with context</h2>
+## Guiding the enquiry
 
-The **Evaluate** flow lets visitors select a situation, read initial guidance, and open WhatsApp with a message prepared for that enquiry. It is an option-based flow that supports first contact without automating a clinical assessment.
+I implemented a flow where visitors select a situation, read initial guidance, and can open WhatsApp with a message prepared for that option.
 
-Messages also reflect the entry point, such as an enquiry for a family member or a specific service. The aim is to make the conversation easier to start and give the professional context.
+The content is predefined for each alternative. This is a guidance and contact flow; it does not provide diagnoses or automate a clinical assessment.
 
-<h2 class="landing-quality-title">Local SEO, mobile experience, and measurement</h2>
+I also adapted messages to their entry point, such as an enquiry for a family member or about a specific service.
 
-The home, services, and guidance pages have their own titles and descriptions, canonical URLs, and link-sharing metadata. The sitemap and structured data describe the service and its location in Neuquén.
+## Implementation decisions
 
-The implementation uses images sized for the screen, priority loading for the main image, touch-sized buttons, visible focus, and a skip-to-content link. Tests cover metadata, the sitemap, messages, and analytics events.
+- **Connect content with contact.** WhatsApp links retain the context of the selected option to prepare the start of the conversation.
+- **Describe each page.** I implemented titles, descriptions, canonical URLs, and link-sharing metadata for the home, services, and guidance pages. The sitemap and structured data describe the website and the service in Neuquén.
+- **Support navigation.** The interface includes responsively sized images, priority loading for the main image, visible focus, and a skip-to-content link.
 
-Measurement records which button starts a contact attempt and how far visitors scroll. The `whatsapp_intent` event represents contact intent: a click does not confirm a completed enquiry. Before sending the destination to analytics, parameters containing the prefilled message are removed so its content is not included.
+## Measuring interaction without treating it as an outcome
 
-## Current scope and next steps
+I added events to identify which button starts a contact attempt and how far visitors scroll. Google Analytics integration is optional and limited to public routes.
 
-<aside class="landing-scope">
-  <p>Contact continues on WhatsApp to discuss the case and availability. The website does not confirm whether a click led to an enquiry or appointment. One possible next step would be to track enquiries in a separate tool, without sending clinical information to analytics.</p>
-</aside>
+The `whatsapp_intent` event represents a click indicating contact intent. It does not establish that a message was sent, an enquiry took place, or an appointment was agreed.
 
-Mobile performance also needs follow-up. A September audit identified room for improvement on the home and services pages; the interface was subsequently updated. The next evaluation step is to repeat measurements on the current version before attributing improvements in speed or patient acquisition.
+Before sending the WhatsApp destination with that event, the code removes URL parameters containing the prepared message.
+
+## Testing and current scope
+
+The repository includes tests for metadata, the sitemap, WhatsApp messages, and analytics events.
+
+Conversation and coordination continue outside the website. The website does not confirm availability or book appointments.
+
+This case study covers the public website. The private clinical application is developed in a separate repository and has its own portfolio case study.

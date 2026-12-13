@@ -1,62 +1,74 @@
 ---
 layout: "../../layouts/ProjectCaseLayout.astro"
-presentation: "product"
+presentation: "editorial"
 title: "Aplicación clínica para kinesiología domiciliaria"
-description: "Una aplicación para facilitar el trabajo cotidiano en kinesiología domiciliaria, diseñada desde la práctica profesional y con datos clínicos modelados en FHIR."
+seoTitle: "Aplicación clínica para kinesiología domiciliaria · Ramiro Nicolás Cosa"
+description: "Una aplicación privada para organizar consultas, pacientes, tratamientos y visitas domiciliarias, registrar la atención y preparar informes. La desarrollé desde mi práctica profesional, con reglas implementadas en TypeScript y persistencia clínica mediante HAPI FHIR."
+seoDescription: "Desarrollo de una aplicación clínica local con Next.js, TypeScript y HAPI FHIR: agenda, visitas e informes. En evaluación con datos ficticios y sin demo pública."
 locale: "es"
 alternateUrl: "/en/projects/clinical-platform/"
+role: "Mi aporte: Análisis de procesos, diseño de flujos e implementación full stack."
+status: "Funciona localmente con datos ficticios · En desarrollo y evaluación · Sin demo pública."
+stack: ["Next.js", "TypeScript", "HAPI FHIR", "FHIR R4", "Vitest", "Playwright"]
 repository: "https://github.com/RadikeCosa/kinesiologia-clinica"
-role: "Producto HealthTech · Análisis funcional e implementación"
-status: "En desarrollo y evaluación · Sin demo pública"
-stack:
-  - "Next.js 16"
-  - "TypeScript"
-  - "FHIR R4"
-  - "Vitest"
-  - "Playwright"
+repositoryLabel: "Ver código"
 ---
 
-## Una app pensada desde la práctica cotidiana
+## Del trabajo cotidiano al software
 
-La aplicación busca facilitar el trabajo de un profesional de kinesiología domiciliaria. Su diseño parte de comprender cómo sucede la atención en la práctica: desde la consulta inicial y la coordinación de visitas hasta el registro, el seguimiento y los informes.
+El proyecto parte de mi experiencia en kinesiología domiciliaria: recibir una consulta, coordinar visitas, registrar lo realizado y recuperar esa información para continuar la atención.
 
-<h2 class="clinical-design-title">Registrar mejor, con menos esfuerzo</h2>
+Definí un modelo que distingue consulta, paciente, tratamiento, visita, evaluación e informe. Esa separación permite representar situaciones diferentes sin convertir cada contacto en un tratamiento ni confundir una cita programada con una atención realizada.
 
-El trabajo actual se concentra en ajustar los recorridos a esa realidad y revisar qué partes de los formularios pueden simplificarse. La prioridad es que la información sea clara y útil para continuar la atención, con campos jerarquizados y validaciones que acompañen buenas prácticas de registro.
+## Qué construí
 
-Las correcciones y anulaciones conservan su motivo. Los informes permiten revisar el contenido antes de guardarlo y descargarlo como PDF; sus reemplazos mantienen un historial.
+Implementé los recorridos de ingreso, consultas, pacientes, agenda y visitas. La vista Hoy reúne pendientes del día y permite organizar el recorrido; cambiar el orden de las visitas no modifica sus horarios acordados.
 
-<div class="clinical-gallery wide">
-  <figure>
-    <a href="/case-studies/clinical-app/today-fictional.png"><img src="/case-studies/clinical-app/today-fictional.png" alt="Abrir captura completa de la vista Hoy, con agenda y visitas de pacientes ficticios." width="750" height="2726" loading="lazy" decoding="async" /></a>
-    <figcaption>Organización de las visitas del día. Captura de demostración con datos ficticios.</figcaption>
-  </figure>
-  <figure>
-    <a href="/case-studies/clinical-app/visit-fictional.png"><img src="/case-studies/clinical-app/visit-fictional.png" alt="Abrir captura completa del formulario móvil de registro de una visita, con datos ficticios." width="750" height="3778" loading="lazy" decoding="async" /></a>
-    <figcaption>Registro de una atención desde el teléfono. Captura de demostración con datos ficticios.</figcaption>
-  </figure>
+El registro de una visita reúne estado y respuesta, intervención realizada y, cuando corresponde, evaluaciones, procedimientos y próximo paso.
+
+También desarrollé resúmenes editables para familiares e informes por período que pueden revisarse antes de guardarse y descargarse como PDF. Preparar una comunicación no acredita su envío: la revisión y el envío son manuales.
+
+<p class="clinical-image-notice">Todas las capturas de este caso utilizan datos ficticios.</p>
+
+<div class="case-capture-gallery case-capture-gallery--portrait">
+<figure>
+  <a href="/case-studies/clinical-app/today-fictional.png"><img src="/case-studies/clinical-app/today-fictional.png" alt="Vista Hoy de la aplicación clínica con navegación por días y visitas de pacientes ficticios, con horario, estado y acciones de registro." width="750" height="2726" loading="lazy" decoding="async" /></a>
+  <figcaption>Organización de las visitas del día en un entorno local con datos ficticios.</figcaption>
+</figure>
+<figure>
+  <a href="/case-studies/clinical-app/visit-fictional.png"><img src="/case-studies/clinical-app/visit-fictional.png" alt="Formulario de una visita ficticia con horarios, precauciones y campos de estado y respuesta, intervención realizada, evaluaciones y próximo paso." width="750" height="3778" loading="lazy" decoding="async" /></a>
+  <figcaption>Formulario móvil de registro de una visita. Entorno local y datos ficticios.</figcaption>
+</figure>
 </div>
 
-<h2 class="clinical-standard-title">Construir sobre estándares existentes</h2>
+## Guardar una visita sin duplicarla
 
-Los datos clínicos se modelan con FHIR para aprovechar una estructura reconocida y evitar desarrollar un modelo propio donde el estándar ya resuelve la necesidad. El modelo clínico se mantiene separado de las pantallas para adaptar la experiencia al profesional.
+El cierre de una visita valida los datos y prepara los registros relacionados para guardarlos juntos mediante una transacción FHIR.
 
-La interoperabilidad es un objetivo del diseño; todavía no hay integraciones con otros sistemas.
+Implementé controles de versión para detectar cambios sobre información ya leída. Los reintentos conservan la identidad de la operación y comprueban el contenido: si se pierde una respuesta, la aplicación puede reconocer una escritura ya realizada sin duplicarla ni tratar datos diferentes como el mismo reintento.
 
-## Acceso y privacidad desde el diseño
+Las correcciones y anulaciones requieren un motivo. Los reemplazos de informes conservan los originales.
 
-La aplicación implementa acceso con passkeys, sesiones por dispositivo y mecanismos de revocación y recuperación. Quedan pendientes validaciones con un autenticador independiente y del recorrido completo de recuperación.
+## Separar las reglas del formato clínico
 
-Las decisiones de diseño y despliegue toman como referencia la [Ley 25.326 de Protección de los Datos Personales](https://www.argentina.gob.ar/normativa/nacional/64790/actualizacion) y la [Ley 26.529 de Derechos del Paciente, Historia Clínica y Consentimiento Informado](https://www.argentina.gob.ar/normativa/nacional/160432/actualizacion), considerando la confidencialidad, el acceso autorizado y el resguardo de la información clínica.
+Organicé el código en presentación, casos de uso, dominio y adaptadores de infraestructura. Las reglas del dominio no dependen de Next.js ni del formato FHIR.
 
-## Estado actual y evolución
+Los adaptadores convierten los conceptos de la aplicación en recursos FHIR R4. HAPI aporta el servidor y la persistencia; la aplicación implementa los flujos, las validaciones y la integración.
 
-<aside class="clinical-progress">
-  <p>Estamos preparando el comienzo del uso con datos reales, ajustando los flujos y simplificando los formularios de registro. La preparación incluye evaluar el despliegue del servidor y completar las validaciones operativas pendientes.</p>
-</aside>
+El navegador no consulta HAPI directamente. El uso de FHIR permite trabajar con un estándar existente, pero no acredita interoperabilidad con otros sistemas: esas integraciones no están implementadas.
 
-La aplicación requiere conexión. El trabajo offline y el respaldo de borradores son líneas de evolución previstas.
+## Acceso y revisión profesional
 
-A mediano plazo está prevista la incorporación de IA para asistir en la redacción de informes a partir de los registros clínicos disponibles. La propuesta es generar borradores que el profesional pueda revisar, corregir y validar antes de emitirlos, contemplando la privacidad de los datos y sin incorporar información que no esté respaldada por los registros.
+La aplicación implementa ingreso con passkeys, sesiones por dispositivo y mecanismos de revocación y recuperación. La validación con un autenticador independiente y el recorrido físico completo de recuperación siguen pendientes.
 
-<p class="clinical-demo-note">Las capturas públicas utilizan exclusivamente datos ficticios. La aplicación no tiene una demo pública.</p>
+Los informes y resúmenes requieren revisión profesional. La aplicación no realiza interpretaciones clínicas automáticas ni sustituye las decisiones del profesional.
+
+## Pruebas y límites actuales
+
+El repositorio incluye pruebas unitarias de reglas y casos de uso, integración con un servidor HAPI local de pruebas y recorridos de navegador. Entre los escenarios cubiertos están los reintentos, las respuestas perdidas, los conflictos de versión y las correcciones.
+
+El entorno actual funciona localmente, con conexión y datos ficticios. El piloto con datos reales permanece deshabilitado y la aplicación no tiene una demo pública.
+
+La operación está diseñada para una sola instancia del servidor de la aplicación. El trabajo offline no está implementado y los borradores de informes y resúmenes se mantienen en memoria: cerrar o recargar la página puede perderlos.
+
+Quedan pendientes validaciones de uso, acceso y recuperación, informes en dispositivos físicos y aceptación operativa antes de habilitar datos reales.

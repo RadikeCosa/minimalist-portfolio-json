@@ -62,5 +62,8 @@ export const imageDimensions: Record<string, readonly [number, number]> = {
   "/case-studies/juegos-familiares/tutti-frutti-round.png": [
     1416,
     4722
-  ]
+  ],
+  "/case-studies/family-utils/home-test.png": [1440, 1111],
+  "/case-studies/family-utils/recipe-test.png": [390, 900],
+  "/case-studies/family-utils/cinemateca-test.png": [390, 900],
 };

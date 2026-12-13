@@ -1,62 +1,74 @@
 ---
 layout: "../../../layouts/ProjectCaseLayout.astro"
-presentation: "product"
-title: "Clinical App for Home Rehabilitation"
-description: "An application designed around professional practice to support everyday home physiotherapy, with clinical data modelled using FHIR."
+presentation: "editorial"
+title: "Clinical App for Home Physiotherapy"
+seoTitle: "Clinical App for Home Physiotherapy · Ramiro Nicolás Cosa"
+description: "A private application for organizing enquiries, patients, treatments, and home visits, recording care, and preparing reports. I developed it around my professional practice, with rules implemented in TypeScript and clinical persistence through HAPI FHIR."
+seoDescription: "Building a local clinical app with Next.js, TypeScript, and HAPI FHIR: scheduling, visits, and reports. Under evaluation with fictional data and no public demo."
 locale: "en"
 alternateUrl: "/proyectos/plataforma-clinica/"
+role: "My contribution: Process analysis, workflow design, and full-stack implementation."
+status: "Runs locally with fictional data · In development and evaluation · No public demo."
+stack: ["Next.js", "TypeScript", "HAPI FHIR", "FHIR R4", "Vitest", "Playwright"]
 repository: "https://github.com/RadikeCosa/kinesiologia-clinica"
-role: "HealthTech product · Functional analysis and implementation"
-status: "In development and evaluation · No public demo"
-stack:
-  - "Next.js 16"
-  - "TypeScript"
-  - "FHIR R4"
-  - "Vitest"
-  - "Playwright"
+repositoryLabel: "View source"
 ---
 
-## An app designed around everyday practice
+## From everyday practice to software
 
-The application aims to make an independent home physiotherapy professional's work easier. Its design starts with understanding how care happens in practice: from the initial enquiry and coordinating visits through to record-keeping, follow-up, and reports.
+The project draws on my experience in home physiotherapy: receiving an enquiry, coordinating visits, recording care, and retrieving that information to support subsequent visits.
 
-<h2 class="clinical-design-title">Better records, with less effort</h2>
+I defined a model that distinguishes enquiries, patients, treatments, visits, evaluations, and reports. This separation represents different situations without turning every enquiry into a treatment or confusing a scheduled appointment with care that has already taken place.
 
-Current work focuses on aligning the flows with that reality and identifying which parts of the forms can be simplified. The priority is clear, useful information for continuing care, with a clear field hierarchy and validation that supports good record-keeping practices.
+## What I built
 
-Corrections and annulments retain their reasons. Reports can be reviewed before saving and downloaded as PDFs; replacements preserve a history.
+I implemented the sign-in, enquiry, patient, scheduling, and visit flows. The Today view brings together the day’s pending work and supports arranging the visit sequence; changing that sequence does not change agreed appointment times.
 
-<div class="clinical-gallery wide">
-  <figure>
-    <a href="/case-studies/clinical-app/today-fictional.png"><img src="/case-studies/clinical-app/today-fictional.png" alt="Open the full screenshot of the Today view, showing a schedule and visits for fictional patients." width="750" height="2726" loading="lazy" decoding="async" /></a>
-    <figcaption>Organising the day's visits. Demonstration screenshot using fictional data.</figcaption>
-  </figure>
-  <figure>
-    <a href="/case-studies/clinical-app/visit-fictional.png"><img src="/case-studies/clinical-app/visit-fictional.png" alt="Open the full screenshot of the mobile visit-recording form, using fictional data." width="750" height="3778" loading="lazy" decoding="async" /></a>
-    <figcaption>Recording care from a phone. Demonstration screenshot using fictional data.</figcaption>
-  </figure>
+A visit record brings together the patient’s status and response, the intervention performed, and, where relevant, evaluations, procedures, and next steps.
+
+I also developed editable summaries for families and period reports that can be reviewed before saving and downloaded as PDFs. Preparing a communication does not establish that it was sent: review and sending remain manual.
+
+<p class="clinical-image-notice">All screenshots in this case study use fictional data.</p>
+
+<div class="case-capture-gallery case-capture-gallery--portrait">
+<figure>
+  <a href="/case-studies/clinical-app/today-fictional.png"><img src="/case-studies/clinical-app/today-fictional.png" alt="Clinical app Today view with day navigation and fictional patients’ visits, showing times, statuses, and recording actions." width="750" height="2726" loading="lazy" decoding="async" /></a>
+  <figcaption>Organizing the day’s visits in a local environment with fictional data.</figcaption>
+</figure>
+<figure>
+  <a href="/case-studies/clinical-app/visit-fictional.png"><img src="/case-studies/clinical-app/visit-fictional.png" alt="Fictional visit form with times, precautions, and fields for status and response, intervention performed, evaluations, and next steps." width="750" height="3778" loading="lazy" decoding="async" /></a>
+  <figcaption>Mobile visit-recording form. Local environment and fictional data.</figcaption>
+</figure>
 </div>
 
-<h2 class="clinical-standard-title">Building on existing standards</h2>
+## Saving a visit without duplicating it
 
-Clinical data is modelled using FHIR to build on an established structure and avoid creating a custom model where the standard already meets the need. The clinical model is kept separate from the screens so the experience can be adapted to the professional.
+Completing a visit validates the data and prepares related records to be saved together through a FHIR transaction.
 
-Interoperability is a design goal; there are no integrations with other systems yet.
+I implemented version checks to detect changes to previously read information. Retries retain the operation’s identity and check its content: if a response is lost, the application can recognize an existing write without duplicating it or treating different data as the same retry.
 
-## Access and privacy by design
+Corrections and annulments require a reason. Report replacements preserve the originals.
 
-The application implements passkey access, per-device sessions, and revocation and recovery mechanisms. Validation with an independent authenticator and of the complete recovery flow remains pending.
+## Separating rules from the clinical format
 
-Design and deployment decisions take Argentina's [Law 25.326 on Personal Data Protection](https://www.argentina.gob.ar/normativa/nacional/64790/actualizacion) and [Law 26.529 on Patient Rights, Clinical Records, and Informed Consent](https://www.argentina.gob.ar/normativa/nacional/160432/actualizacion) as references, considering confidentiality, authorised access, and safeguarding clinical information.
+I organized the code into presentation, use cases, domain, and infrastructure adapters. Domain rules do not depend on Next.js or the FHIR format.
 
-## Current status and evolution
+Adapters map application concepts to FHIR R4 resources. HAPI provides the server and persistence; the application implements the workflows, validation, and integration.
 
-<aside class="clinical-progress">
-  <p>We are preparing to begin using real data, refining the workflows and simplifying the recording forms. Preparation includes evaluating server deployment and completing the remaining operational validations.</p>
-</aside>
+The browser does not query HAPI directly. Using FHIR provides an established standard to work with, but does not establish interoperability with other systems: those integrations are not implemented.
 
-The application requires a connection. Offline work and draft backup are planned areas of development.
+## Access and professional review
 
-In the medium term, AI assistance is planned to help draft reports from the available clinical records. The proposal is to generate drafts for the professional to review, correct, and validate before issuing them, taking data privacy into account and without introducing information unsupported by the records.
+The application implements passkey sign-in, per-device sessions, and revocation and recovery mechanisms. Validation with an independent authenticator and the complete recovery flow on physical devices remain pending.
 
-<p class="clinical-demo-note">Public screenshots use fictional data only. The application has no public demo.</p>
+Reports and summaries require professional review. The application does not provide automated clinical interpretations or replace the professional’s decisions.
+
+## Testing and current limitations
+
+The repository includes unit tests for rules and use cases, integration tests against a local HAPI test server, and browser flows. Covered scenarios include retries, lost responses, version conflicts, and corrections.
+
+The current environment runs locally, requires a connection, and uses fictional data. The real-data pilot remains disabled, and the application has no public demo.
+
+Operation is designed for a single application-server instance. Offline work is not implemented, and report and summary drafts remain in memory: closing or reloading the page can lose them.
+
+Further validation of usability, access and recovery, reports on physical devices, and operational acceptance is required before enabling real data.

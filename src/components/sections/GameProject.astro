@@ -1,0 +1,48 @@
+---
+import type { Language } from "@/i18n/types";
+import type { Projects } from "@/cv";
+interface Props { lang: Language; project: Projects }
+const { lang, project } = Astro.props;
+const en = lang === "en";
+const copy = en ? {
+  builtLabel: "What I built",
+  built: "An app for playing Impostor and Tutti Frutti in a group. Each player uses their own phone to join the same game.",
+  contributionLabel: "My contribution",
+  contribution: "I developed the game flows, synchronization between devices, and game-rule validation in PostgreSQL.",
+  technologies: "Technologies", statusLabel: "Status",
+  status: "Impostor and Tutti Frutti are live · Internet connection required",
+  case: "Read case study", live: "Open games", source: "View source",
+} : {
+  builtLabel: "Qué construí",
+  built: "Una aplicación para jugar Impostor y Tutti Frutti en grupo. Cada participante usa su teléfono y comparte la misma partida.",
+  contributionLabel: "Mi aporte",
+  contribution: "Desarrollé los flujos de juego, la sincronización entre dispositivos y la validación de reglas en PostgreSQL.",
+  technologies: "Tecnologías", statusLabel: "Estado",
+  status: "Impostor y Tutti Frutti publicados · Requieren conexión",
+  case: "Ver caso de estudio", live: "Abrir juegos", source: "Ver código",
+};
+---
+<article class="game-project stage-one-block editorial-row" aria-labelledby="name-family-games">
+  <span class="editorial-margin project-index" aria-hidden="true">01</span>
+  <div class="game-project-body">
+    <h3 id="name-family-games">Juegos Familiares</h3>
+    <div class="game-project-layout">
+      <div class="game-project-image">
+        <img src={project.image} alt="" width="840" height="780" loading="lazy" decoding="async" />
+      </div>
+      <div class="game-project-copy">
+        <dl>
+          <div><dt>{copy.builtLabel}</dt><dd>{copy.built}</dd></div>
+          <div><dt>{copy.contributionLabel}</dt><dd>{copy.contribution}</dd></div>
+          <div><dt>{copy.technologies}</dt><dd><ul class="game-project-stack">{["Next.js", "TypeScript", "Supabase", "PostgreSQL"].map(technology => <li translate="no">{technology}</li>)}</ul></dd></div>
+          <div><dt>{copy.statusLabel}</dt><dd class="game-project-status">{copy.status}</dd></div>
+        </dl>
+        <nav class="game-project-links" aria-label={en ? "Project links" : "Enlaces del proyecto"}>
+          <a class="stage-link" href={project.caseStudyUrl}>{copy.case}<span aria-hidden="true">↗</span></a>
+          {project.url && <a class="stage-link" href={project.url} target="_blank" rel="noopener noreferrer">{copy.live}<span aria-hidden="true">↗</span><span class="sr-only">{en ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>}
+          {project.github && <a class="stage-link" href={project.github} target="_blank" rel="noopener noreferrer">{copy.source}<span aria-hidden="true">↗</span><span class="sr-only">{en ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>}
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>

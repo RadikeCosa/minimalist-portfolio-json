@@ -12,7 +12,11 @@
     "verify": "npm run build && node scripts/verify-built-site.mjs",
     "astro": "astro",
     "verify:browser": "node scripts/verify-browser.mjs",
-    "generate:social": "node scripts/generate-social.mjs"
+    "generate:social": "node scripts/generate-social.mjs",
+    "verify:stage-one": "node scripts/verify-stage-one.mjs",
+    "verify:home-sections": "node scripts/verify-home-sections.mjs",
+    "verify:family-utils": "node scripts/verify-family-utils.mjs",
+    "verify:project-summaries": "node scripts/verify-project-summaries.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

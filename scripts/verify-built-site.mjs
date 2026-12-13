@@ -12,6 +12,8 @@ const pages = [
   "en/projects/home-rehabilitation-landing/index.html",
   "proyectos/juegos-familiares/index.html",
   "en/projects/family-games/index.html",
+  "proyectos/family-utils/index.html",
+  "en/projects/family-utils/index.html",
   "proyectos/fira-estudio/index.html",
   "en/projects/fira-estudio/index.html",
 ];
@@ -52,12 +54,12 @@ for (const expected of [
 }
 
 for (const [file, expectedProjects] of [
-  ["cv.json", ["Aplicación clínica", "Landing para", "Juegos Familiares", "Fira Estudio"]],
-  ["cv-en.json", ["Clinical App", "Home Rehabilitation", "Juegos Familiares", "Fira Estudio"]],
+  ["cv.json", ["Aplicación clínica", "Landing para", "Juegos Familiares", "Fira Estudio", "Family Utils"]],
+  ["cv-en.json", ["Clinical App", "Home Rehabilitation", "Juegos Familiares", "Fira Estudio", "Family Utils"]],
 ]) {
   const data = JSON.parse(await readFile(file, "utf8"));
   if (data.projects?.length !== expectedProjects.length) {
-    failures.push(`${file}: se esperaban cuatro casos en el CV`);
+    failures.push(`${file}: se esperaban cinco casos en el CV`);
   }
   for (const [index, expected] of expectedProjects.entries()) {
     if (!data.projects?.[index]?.name?.startsWith(expected)) {
@@ -96,14 +98,14 @@ for (const pair of casePairs) {
         failures.push(`${pair[index]}: conserva el resumen anterior`);
       }
       const expected = isLanding ? (index === 0
-        ? ["primera consulta", "Orientar y contactar con contexto", "SEO local", "whatsapp_intent", "Una posible evolución", "repetir las mediciones"]
-        : ["first enquiry", "Guidance and contact with context", "Local SEO", "whatsapp_intent", "One possible next step", "repeat measurements"]) : isClinical ? (index === 0
-        ? ["práctica cotidiana", "buenas prácticas de registro", "FHIR", "todavía no hay integraciones", "25.326", "26.529", "passkeys", "preparando el comienzo del uso con datos reales", "validaciones operativas pendientes", "datos ficticios", "A mediano plazo", "IA para asistir", "revisar, corregir y validar"]
-        : ["everyday practice", "record-keeping practices", "FHIR", "no integrations with other systems yet", "25.326", "26.529", "passkey", "preparing to begin using real data", "remaining operational validations", "fictional data", "In the medium term", "AI assistance is planned", "review, correct, and validate"]) : isFamilyGames ? (index === 0
-        ? ["Dos juegos para compartir", "El desafío técnico", "Desarrollado y probado en uso", "más de 100 partidas familiares", "requieren conexión"]
-        : ["Two games to share", "The technical challenge", "Built and tested through use", "more than 100 family games", "require an internet connection"]) : (index === 0
-        ? ["identidad visual que aportó el cliente", "De tienda online a catálogo", "Mercado Pago", "pedidos por WhatsApp", "antes de cobrarlo"]
-        : ["visual identity supplied by the client", "From online store to catalogue", "Mercado Pago", "orders via WhatsApp", "before taking payment"]);
+        ? ["Explicar el servicio antes del primer contacto", "Orientar la consulta", "whatsapp_intent", "Google Analytics es opcional", "no confirma disponibilidad ni reserva turnos", "repositorio separado"]
+        : ["Explaining the service before first contact", "Guiding the enquiry", "whatsapp_intent", "Google Analytics integration is optional", "does not confirm availability or book appointments", "separate repository"]) : isClinical ? (index === 0
+        ? ["Del trabajo cotidiano al software", "Guardar una visita sin duplicarla", "FHIR R4", "esas integraciones no están implementadas", "passkeys", "piloto con datos reales permanece deshabilitado", "offline no está implementado", "datos ficticios"]
+        : ["From everyday practice to software", "Saving a visit without duplicating it", "FHIR R4", "those integrations are not implemented", "passkey", "real-data pilot remains disabled", "Offline work is not implemented", "fictional data"]) : isFamilyGames ? (index === 0
+        ? ["Jugar juntos desde distintos teléfonos", "Decisiones técnicas", "Uso y validación", "más de 100 partidas familiares", "requiere conexión"]
+        : ["Playing together on separate phones", "Technical decisions", "Use and validation", "more than 100 family games", "requires an internet connection"]) : (index === 0
+        ? ["identidad visual aportada por el cliente", "De tienda online a catálogo", "Mercado Pago", "Consultas con contexto", "no ofrece carrito, checkout, pagos ni creación de pedidos online"]
+        : ["visual identity supplied by the client", "From online store to catalogue", "Mercado Pago", "Enquiries with context", "does not offer a cart, checkout, payments, or online order creation"]);
       for (const text of expected) {
         if (!html.includes(text)) failures.push(`${pair[index]}: falta ${text}`);
       }
@@ -127,24 +129,24 @@ for (const [page, title] of [
   ["en/projects/family-games/index.html", "Family Games"],
 ]) {
   const html = await readFile(join("dist", page), "utf8");
-  if (!html.includes(`<title>${title} | Ramiro Nicolás Cosa</title>`)) failures.push(`${page}: título de caso incorrecto`);
-  if (!html.includes(`property="og:title" content="${title} | Ramiro Nicolás Cosa"`)) failures.push(`${page}: título Open Graph incorrecto`);
-  if (!html.includes(`name="twitter:title" content="${title} | Ramiro Nicolás Cosa"`)) failures.push(`${page}: título Twitter incorrecto`);
+  if (!html.includes(`<title>${title} · Ramiro Nicolás Cosa</title>`)) failures.push(`${page}: título de caso incorrecto`);
+  if (!html.includes(`property="og:title" content="${title} · Ramiro Nicolás Cosa"`)) failures.push(`${page}: título Open Graph incorrecto`);
+  if (!html.includes(`name="twitter:title" content="${title} · Ramiro Nicolás Cosa"`)) failures.push(`${page}: título Twitter incorrecto`);
   if (!html.includes("Tutti Frutti")) failures.push(`${page}: falta Tutti Frutti`);
   if (html.includes("Juegos Familiares — Impostor")) failures.push(`${page}: conserva el título anterior`);
-  if (!html.includes(`"name":"${title} | Ramiro Nicolás Cosa"`)) failures.push(`${page}: nombre JSON-LD incorrecto`);
+  if (!html.includes(`"name":"${title} · Ramiro Nicolás Cosa"`)) failures.push(`${page}: nombre JSON-LD incorrecto`);
 }
 
 for (const page of ["index.html", "en/index.html"]) {
   const html = await readFile(join("dist", page), "utf8");
-  const order = ["name-family-games", "name-fira-estudio", "name-clinical-app"].map(id => html.indexOf(`id="${id}"`));
+  const order = ["name-family-games", "name-family-utils", "name-fira-estudio", "name-clinical-app"].map(id => html.indexOf(`id="${id}"`));
   if (order.some(i => i < 0) || order.some((i,n) => n > 0 && i <= order[n-1])) failures.push(`${page}: orden de destacados incorrecto`);
   for (const id of ["top", "projects", "approach", "about", "skills", "contact"]) {
     if (!html.includes(`id="${id}"`)) failures.push(`${page}: falta ancla ${id}`);
   }
   if (!html.includes("secondary-project")) failures.push(`${page}: falta proyecto complementario`);
 }
-for (const [page, intro] of [["sobre-mi/index.html", "Soy desarrollador web y Licenciado en Kinesiología y Fisioterapia."], ["en/about/index.html", "I am a web developer with a degree in Kinesiology and Physiotherapy."]]) {
+for (const [page, intro] of [["sobre-mi/index.html", "Soy Ramiro Nicolás Cosa, desarrollador web y Licenciado en Kinesiología y Fisioterapia."], ["en/about/index.html", "I am Ramiro Nicolás Cosa, a web developer with a degree in Kinesiology and Physiotherapy."]]) {
   const html = await readFile(join("dist", page), "utf8");
   if (!html.includes(intro)) failures.push(`${page}: falta presentación personal`);
   for (const id of ["experience", "current", "languages"]) if (!html.includes(`id="${id}"`)) failures.push(`${page}: falta sección ${id}`);
@@ -153,17 +155,17 @@ for (const [page, intro] of [["sobre-mi/index.html", "Soy desarrollador web y Li
 for (const page of ["proyectos/plataforma-clinica/index.html", "en/projects/clinical-platform/index.html"]) {
   const html = await readFile(join("dist", page), "utf8");
   const plainText = html.replace(/<[^>]*>/g, "");
-  const noDemo = page.startsWith("en/") ? "The application has no public demo." : "La aplicación no tiene una demo pública.";
+  const noDemo = page.startsWith("en/") ? "the application has no public demo." : "la aplicación no tiene una demo pública.";
   if (!html.includes("FHIR R4") || !plainText.includes(noDemo) || /<a\b[^>]*href="https:\/\/kinesiologiaadomicilio\.vercel\.app/.test(html)) failures.push(`${page}: estado clínico o límites de acceso incorrectos`);
   if (!html.includes('href="https://github.com/RadikeCosa/kinesiologia-clinica"')) failures.push(`${page}: falta el repositorio clínico actual`);
   if (/comenzando a trabajar con datos reales|beginning to work with real data/.test(plainText)) failures.push(`${page}: afirma uso real que todavía se está preparando`);
-  for (const url of ["https://www.argentina.gob.ar/normativa/nacional/64790/actualizacion", "https://www.argentina.gob.ar/normativa/nacional/160432/actualizacion"]) {
-    if (!html.includes(`href="${url}"`)) failures.push(`${page}: falta fuente normativa ${url}`);
-  }
+  const disabledPilot = page.startsWith("en/") ? "real-data pilot remains disabled" : "piloto con datos reales permanece deshabilitado";
+  if (!plainText.includes(disabledPilot)) failures.push(`${page}: falta el límite de datos reales`);
+  if (/preparando el comienzo del uso con datos reales|preparing to begin using real data/.test(plainText)) failures.push(`${page}: conserva el estado clínico anterior`);
 }
 const homeChecks = [
-  ["index.html", "Desarrollo web. Del problema al producto.", "Ver proyectos"],
-  ["en/index.html", "Web development. From problem to product.", "View projects"],
+  ["index.html", "Desarrollador web", "Ver proyectos"],
+  ["en/index.html", "Web developer", "View projects"],
 ];
 for (const [page, ...expected] of homeChecks) {
   const html = await readFile(join("dist", page), "utf8");
@@ -173,8 +175,8 @@ for (const [page, ...expected] of homeChecks) {
 }
 
 for (const [page, title] of [
-  ["index.html", "Programador en Neuquén | Ramiro Nicolás Cosa"],
-  ["en/index.html", "Ramiro Nicolás Cosa | Web developer in Neuquén"],
+  ["index.html", "Ramiro Nicolás Cosa · Desarrollador web"],
+  ["en/index.html", "Ramiro Nicolás Cosa · Web developer"],
 ]) {
   const html = await readFile(join("dist", page), "utf8");
   if (!html.includes(`<title>${title}</title>`)) failures.push(`${page}: falta el título SEO local`);
