@@ -1,53 +1,64 @@
 ---
 layout: "../../layouts/ProjectCaseLayout.astro"
-presentation: "product"
+presentation: "editorial"
 title: "Fira Estudio"
-description: "Fira Estudio es un catálogo web de productos textiles artesanales, diseñado a partir de la identidad visual que aportó el cliente."
+seoTitle: "Fira Estudio · Ramiro Nicolás Cosa"
+description: "Un catálogo web de productos textiles artesanales, desarrollado a partir de la identidad visual del cliente. Permite explorar productos, consultar sus características y preparar una consulta por WhatsApp con el producto y la variante elegidos."
+seoDescription: "Desarrollo de un catálogo de textiles artesanales con Next.js y TypeScript: identidad visual del cliente, variantes de producto y consultas por WhatsApp, sin pagos online."
 locale: "es"
 alternateUrl: "/en/projects/fira-estudio/"
-role: "Trabajo independiente · Diseño e implementación web"
-status: "Catálogo web · Consultas y pedidos por WhatsApp"
-stack:
-  - "Next.js"
-  - "TypeScript"
-  - "Supabase"
-  - "Playwright"
+role: "Mi aporte: Diseño e implementación web · Adaptación del alcance del producto."
+status: "Catálogo web · Sin compras ni pagos online."
+stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"]
 website: "https://fira-estudio-cyan.vercel.app/"
-websiteLabel: "Ver catálogo"
+websiteLabel: "Abrir catálogo"
 repository: "https://github.com/RadikeCosa/fira-estudio"
+repositoryLabel: "Ver código"
 ---
 
-## Identidad visual y catálogo
+## Una web para presentar el trabajo artesanal
 
-<div class="fira-gallery wide">
-  <figure>
-    <a href="/case-studies/fira/home-cover-2026-09-27.webp"><img src="/case-studies/fira/home-cover-2026-09-27.webp" alt="Abrir captura de la portada de Fira Estudio, con fotografía textil y acceso al catálogo." width="1200" height="800" loading="lazy" decoding="async" /></a>
-    <figcaption>La identidad del emprendimiento, trasladada a la web.</figcaption>
-  </figure>
-  <figure>
-    <a href="/case-studies/fira/product-detail-2026-09-27.webp"><img src="/case-studies/fira/product-detail-2026-09-27.webp" alt="Abrir captura de la ficha del Camino de Mesa Magnolia, con descripción, material y cuidados." width="1200" height="800" loading="lazy" decoding="async" /></a>
-    <figcaption>Productos con sus detalles, materiales y cuidados.</figcaption>
-  </figure>
+Desarrollé el sitio para presentar el emprendimiento y organizar sus productos en un catálogo. Trabajé a partir de la identidad visual aportada por el cliente y la trasladé a la composición, la tipografía y la presentación de las fotografías.
+
+Las fichas reúnen imágenes, descripción, variantes, materiales, cuidados y tiempos de confección. La disponibilidad se presenta como información de referencia para consultar con el emprendimiento.
+
+<div class="case-capture-gallery">
+<figure>
+  <a href="/case-studies/fira/home-cover-2026-09-27.webp"><img src="/case-studies/fira/home-cover-2026-09-27.webp" alt="Portada de Fira Estudio con una fotografía de textiles sobre una mesa y el enlace Explorar el catálogo." width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <figcaption>Presentación del emprendimiento y acceso al catálogo.</figcaption>
+</figure>
+<figure>
+  <a href="/case-studies/fira/product-detail-2026-09-27.webp"><img src="/case-studies/fira/product-detail-2026-09-27.webp" alt="Ficha del Camino de Mesa Magnolia con galería de imágenes, descripción, tiempo de entrega, material e instrucciones de cuidado." width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <figcaption>Ficha de producto con fotografías, descripción, material y cuidados.</figcaption>
+</figure>
 </div>
 
-<h2 class="fira-story-title">De tienda online a catálogo</h2>
+## De tienda online a catálogo
 
-La primera versión funcionaba como tienda online con pagos mediante Mercado Pago. La confección artesanal requería confirmar la disponibilidad y la posibilidad de realizar cada pedido antes de aceptar el pago.
+El proyecto comenzó con un alcance de tienda online que incluía una implementación de pagos con Mercado Pago.
 
-<aside class="fira-outcome">
-  <p>Por eso, adapté el sitio a un catálogo con consultas y pedidos por WhatsApp, para que el emprendimiento pudiera acordar cada encargo antes de cobrarlo.</p>
-</aside>
+La confección artesanal requería confirmar disponibilidad y condiciones de cada encargo antes de aceptar el pago. Adapté el sitio a ese funcionamiento: explorar el catálogo y conversar con el emprendimiento antes de acordar la compra.
 
-## SEO, rendimiento y calidad
+El producto actual no ofrece carrito, checkout, pagos ni creación de pedidos online. La implementación anterior se conserva en el historial del proyecto.
 
-El sitio incluye metadatos por página y producto, URLs canónicas, sitemap y datos estructurados adaptados a un catálogo sin compra online. Las etiquetas Open Graph preparan su presentación al compartir enlaces, y las reglas de indexación evitan multiplicar páginas de filtros y paginación en buscadores.
+## Consultas con contexto
 
-Para cuidar la carga, utiliza imágenes adaptadas al tamaño de pantalla, carga diferida y caché con revalidación del catálogo. La experiencia contempla diseño responsive, textos alternativos y navegación por teclado.
+Implementé la selección de variantes y la generación de mensajes de WhatsApp que incluyen el producto y la opción elegidos. Así, la consulta puede comenzar con esa información preparada.
 
-La consulta por WhatsApp conserva el producto y la variante elegidos para facilitar la conversación. Las pruebas unitarias y de navegador cubren estos recorridos, la selección de variantes y la navegación en distintos dispositivos.
+El enlace abre una conversación; no confirma disponibilidad, reserva productos ni registra una compra en el sitio.
 
-## Imágenes y crecimiento del catálogo
+## Decisiones técnicas
 
-Las imágenes se mantienen junto al sitio, una solución sencilla para un catálogo pequeño y con cambios poco frecuentes. Su limitación es que agregar o reemplazar archivos requiere actualizar y publicar el proyecto.
+- **Separar presentación y acceso a datos.** El catálogo utiliza Supabase y una capa de acceso a datos para consultar productos, categorías, variantes e imágenes.
+- **Preparar cada página para buscadores y enlaces compartidos.** Implementé metadatos, URLs canónicas, sitemap y datos estructurados. Las páginas de filtros y paginación tienen reglas de indexación específicas.
+- **Adaptar las imágenes a la pantalla.** La interfaz utiliza componentes de imagen con tamaños responsive y carga diferida donde corresponde.
 
-Si el catálogo crece, la evolución prevista es trasladar las imágenes a Supabase Storage y sumar un panel para gestionar productos y fotografías sin nuevos despliegues, con validación de archivos y optimización de tamaños.
+## Pruebas y mantenimiento
+
+El repositorio incluye pruebas unitarias y de navegador para navegación, selección de variantes, mensajes de consulta y comportamiento del catálogo en distintos tamaños de pantalla. También contiene comprobaciones de accesibilidad y navegación por teclado.
+
+La adaptación a catálogo incluyó retirar las dependencias del flujo transaccional del funcionamiento público del sitio.
+
+## Alcance actual
+
+Fira Estudio es una vidriera digital con contacto manual. El sitio presenta los productos y facilita la consulta; la confirmación de disponibilidad y las condiciones del encargo se resuelven directamente con el emprendimiento.

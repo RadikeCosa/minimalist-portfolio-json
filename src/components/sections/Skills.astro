@@ -1,17 +1,16 @@
 ---
-import Section from "@/components/Section.astro";
+import { getHomeContent } from "@/content/home";
 import type { Language } from "@/i18n/types";
 interface Props { lang: Language }
 const { lang } = Astro.props;
-const technologies = ["TypeScript", "React", "Next.js", "PostgreSQL", "Supabase", "Vitest", "Playwright"];
+const { capabilities } = getHomeContent(lang);
 ---
-<Section id="skills" title={lang === "en" ? "Technologies" : "Tecnologías"} accent="red" decorativeTitle>
-  <ul class="technology-list">{technologies.map(technology => <li translate="no"><span class="tech-marker" aria-hidden="true"></span><span class="decorative-title">{technology}</span></li>)}</ul>
-</Section>
-<style>
-  .technology-list { display: flex; flex-wrap: wrap; gap: 16px 28px; padding-block: 24px; border-block: 2px solid var(--ink); }
-  li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
-  .tech-marker { width: 10px; height: 10px; flex: 0 0 auto; border: 2px solid var(--ink); background: var(--red); }
-  li:nth-child(3n+2) .tech-marker { background: var(--blue); }
-  li:nth-child(3n) .tech-marker { background: var(--yellow); }
-</style>
+<section id="skills" class="home-section stage-one-block editorial-row" aria-labelledby="capabilities-title">
+  <span class="editorial-margin home-section-marker" aria-hidden="true"></span>
+  <div class="home-section-content">
+    <h2 id="capabilities-title">{capabilities.title}</h2>
+    <ul class="capability-grid">
+      {capabilities.groups.map(group => <li><h3>{group.title}</h3><p>{group.description}</p></li>)}
+    </ul>
+  </div>
+</section>

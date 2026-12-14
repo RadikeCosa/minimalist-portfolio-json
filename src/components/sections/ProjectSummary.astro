@@ -1,0 +1,35 @@
+---
+import type { Language } from "@/i18n/types";
+import type { Projects } from "@/cv";
+import { getProjectSummary } from "@/content/project-summaries";
+import { imageDimensions } from "@/content/image-dimensions";
+interface Props { lang: Language; project: Projects; order: number; secondary?: boolean }
+const { lang, project, order, secondary = false } = Astro.props;
+const en = lang === "en";
+const copy = getProjectSummary(project.id, lang);
+const size = project.image ? imageDimensions[project.image] : undefined;
+const titleId = `name-${project.id}`;
+---
+<article class:list={["game-project project-summary stage-one-block editorial-row", `project-summary-${project.id}`, { "secondary-project": secondary }]} aria-labelledby={titleId} data-project-id={project.id}>
+  <span class="editorial-margin project-index" aria-hidden="true">{String(order).padStart(2,"0")}</span>
+  <div class="game-project-body">
+    {secondary && <p class="summary-label">{en ? "Also built" : "También desarrollé"}</p>}
+    <h3 id={titleId}>{copy.title}</h3>
+    <div class="game-project-layout">
+      <div class="game-project-image"><img src={project.image} alt="" width={size?.[0]} height={size?.[1]} loading="lazy" decoding="async" /></div>
+      <div class="game-project-copy">
+        <dl>
+          <div><dt>{en ? "What I built" : "Qué construí"}</dt><dd>{copy.built}</dd></div>
+          <div><dt>{en ? "My contribution" : "Mi aporte"}</dt><dd>{copy.contribution}</dd></div>
+          <div><dt>{en ? "Technologies" : "Tecnologías"}</dt><dd><ul class="game-project-stack">{copy.technologies.map(technology => <li translate="no">{technology}</li>)}</ul></dd></div>
+          <div><dt>{en ? "Status" : "Estado"}</dt><dd class="game-project-status">{copy.status}</dd></div>
+        </dl>
+        <nav class="game-project-links" aria-label={en ? "Project links" : "Enlaces del proyecto"}>
+          <a class="stage-link" href={project.caseStudyUrl}>{en ? "Read case study" : "Ver caso de estudio"}<span aria-hidden="true">↗</span></a>
+          {copy.live && project.url && <a class="stage-link" href={project.url} target="_blank" rel="noopener noreferrer">{copy.live}<span aria-hidden="true">↗</span><span class="sr-only">{en ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>}
+          {project.github && <a class="stage-link" href={project.github} target="_blank" rel="noopener noreferrer">{en ? "View source" : "Ver código"}<span aria-hidden="true">↗</span><span class="sr-only">{en ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>}
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>

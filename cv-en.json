@@ -406,9 +406,9 @@
     {
       "name": "Family Utils",
       "featured": true,
-      "image": "/case-studies/family-utils/cover.webp",
-      "badge": "Seven family apps · PWA in production",
-      "description": "Shared tools for organizing chores, meals, shopping, and family activities.",
+      "image": "/case-studies/family-utils/home-test.png",
+      "badge": "Private family platform · PWA support",
+      "description": "A private platform for organizing chores, meals, shopping, and other family activities in one shared space.",
       "highlights": [
         "Next.js",
         "TypeScript",

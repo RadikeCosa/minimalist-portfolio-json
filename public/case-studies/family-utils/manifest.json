@@ -1,0 +1,59 @@
+{
+  "purpose": "Local test screenshots with fictional fixtures; not production screenshots.",
+  "suite": "tests/e2e/unified.spec.ts",
+  "configuration": "playwright.unified.config.ts",
+  "isolationGuard": "localhost/127.0.0.1 database ending in _test",
+  "sourceCommitInspected": "e4d498aa235b296fd143a540212817ba6dd824ee",
+  "capturedCommit": null,
+  "note": "Existing test artifacts were inspected and copied byte-for-byte. Their exact capture commit was not independently established.",
+  "images": [
+    {
+      "file": "home-test.png",
+      "sha256": "4b389d452842a1b5101fad99cf33ca72064bf9e8d7d630ad0acd0b3523a9615b",
+      "dimensions": [
+        1440,
+        1111
+      ],
+      "sourceArtifact": "test-results-unified/unified-screen-inventory-and-accessibility-at-1440px-Chromium/0-1440.png",
+      "fictionalFixtures": [
+        "Familia de prueba de interfaz",
+        "Alex",
+        "Tarta de prueba",
+        "Una película en familia"
+      ],
+      "reviewedForPersonalData": true
+    },
+    {
+      "file": "recipe-test.png",
+      "sha256": "42b602745f0c717224b1c9e672e54b8e422152f41af3913ddfa4e798d6c29ae5",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sourceArtifact": "test-results-unified/unified-screen-inventory-and-accessibility-at-390px-Chromium/6-390.png",
+      "fictionalFixtures": [
+        "Familia de prueba de interfaz",
+        "Alex",
+        "Tarta de prueba",
+        "Una película en familia"
+      ],
+      "reviewedForPersonalData": true
+    },
+    {
+      "file": "cinemateca-test.png",
+      "sha256": "409a34c441700d5d65b80404d40320bcf41a4aec60cb3cc75fb0b8beb104503f",
+      "dimensions": [
+        390,
+        900
+      ],
+      "sourceArtifact": "test-results-unified/unified-screen-inventory-and-accessibility-at-390px-Chromium/9-390.png",
+      "fictionalFixtures": [
+        "Familia de prueba de interfaz",
+        "Alex",
+        "Tarta de prueba",
+        "Una película en familia"
+      ],
+      "reviewedForPersonalData": true
+    }
+  ]
+}

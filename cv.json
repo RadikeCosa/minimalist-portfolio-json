@@ -406,9 +406,9 @@
     {
       "name": "Family Utils",
       "featured": true,
-      "image": "/case-studies/family-utils/cover.webp",
-      "badge": "Siete apps familiares · PWA en producción",
-      "description": "Herramientas compartidas para organizar tareas, comidas, compras y actividades familiares.",
+      "image": "/case-studies/family-utils/home-test.png",
+      "badge": "Plataforma familiar privada · Soporte PWA",
+      "description": "Una plataforma privada para organizar tareas, comidas, compras y otras actividades familiares desde un mismo espacio.",
       "highlights": [
         "Next.js",
         "TypeScript",

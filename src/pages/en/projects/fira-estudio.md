@@ -1,53 +1,64 @@
 ---
 layout: "../../../layouts/ProjectCaseLayout.astro"
-presentation: "product"
+presentation: "editorial"
 title: "Fira Estudio"
-description: "Fira Estudio is a web catalogue of handmade textile products, designed around the visual identity supplied by the client."
+seoTitle: "Fira Estudio · Ramiro Nicolás Cosa"
+description: "A web catalogue of handmade textile products, built around the client’s visual identity. Visitors can explore products, check their details, and prepare a WhatsApp enquiry containing their selected product and variant."
+seoDescription: "Building a handmade textile catalogue with Next.js and TypeScript: the client’s visual identity, product variants, and WhatsApp enquiries, without online payments."
 locale: "en"
 alternateUrl: "/proyectos/fira-estudio/"
-role: "Independent work · Web design and implementation"
-status: "Web catalogue · Enquiries and orders via WhatsApp"
-stack:
-  - "Next.js"
-  - "TypeScript"
-  - "Supabase"
-  - "Playwright"
+role: "My contribution: Web design and implementation · Adapting the product scope."
+status: "Web catalogue · No online purchases or payments."
+stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"]
 website: "https://fira-estudio-cyan.vercel.app/"
-websiteLabel: "View catalogue"
+websiteLabel: "Open catalogue"
 repository: "https://github.com/RadikeCosa/fira-estudio"
+repositoryLabel: "View source"
 ---
 
-## Visual identity and catalogue
+## A website for showcasing handmade work
 
-<div class="fira-gallery wide">
-  <figure>
-    <a href="/case-studies/fira/home-cover-2026-09-27.webp"><img src="/case-studies/fira/home-cover-2026-09-27.webp" alt="Open a screenshot of the Fira Estudio homepage, with textile photography and a catalogue link." width="1200" height="800" loading="lazy" decoding="async" /></a>
-    <figcaption>The business's visual identity, brought to the web.</figcaption>
-  </figure>
-  <figure>
-    <a href="/case-studies/fira/product-detail-2026-09-27.webp"><img src="/case-studies/fira/product-detail-2026-09-27.webp" alt="Open a screenshot of the Camino de Mesa Magnolia product page, with its description, material, and care instructions." width="1200" height="800" loading="lazy" decoding="async" /></a>
-    <figcaption>Products with their details, materials, and care instructions.</figcaption>
-  </figure>
+I developed the website to introduce the business and organize its products into a catalogue. Using the visual identity supplied by the client, I translated it into the layout, typography, and presentation of product photography.
+
+Product pages bring together images, descriptions, variants, materials, care instructions, and production lead times. Availability is presented as reference information to check with the business.
+
+<div class="case-capture-gallery">
+<figure>
+  <a href="/case-studies/fira/home-cover-2026-09-27.webp"><img src="/case-studies/fira/home-cover-2026-09-27.webp" alt="Fira Estudio homepage with a photograph of textiles on a table and a link to explore the catalogue." width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <figcaption>Introducing the business and linking to the catalogue.</figcaption>
+</figure>
+<figure>
+  <a href="/case-studies/fira/product-detail-2026-09-27.webp"><img src="/case-studies/fira/product-detail-2026-09-27.webp" alt="Camino de Mesa Magnolia product page with an image gallery, description, delivery time, material, and care instructions." width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <figcaption>Product page with photographs, description, material, and care instructions.</figcaption>
+</figure>
 </div>
 
-<h2 class="fira-story-title">From online store to catalogue</h2>
+## From online store to catalogue
 
-The first version operated as an online store with Mercado Pago payments. Handmade production meant confirming availability and whether each order could be fulfilled before accepting payment.
+The project began with an online-store scope that included a Mercado Pago payment implementation.
 
-<aside class="fira-outcome">
-  <p>I therefore adapted the site into a catalogue with enquiries and orders via WhatsApp, so the business could agree on each order before taking payment.</p>
-</aside>
+Handmade production required confirming availability and the details of each order before accepting payment. I adapted the website to that process: browse the catalogue and speak with the business before agreeing on a purchase.
 
-## SEO, performance, and quality
+The current product does not offer a cart, checkout, payments, or online order creation. The earlier implementation remains in the project’s Git history.
 
-The site includes page- and product-specific metadata, canonical URLs, a sitemap, and structured data tailored to a catalogue without online purchases. Open Graph tags prepare link previews, while indexing rules prevent filter and pagination pages from multiplying in search results.
+## Enquiries with context
 
-To support efficient loading, it uses images sized for the screen, lazy loading, and caching with catalogue revalidation. The experience includes responsive design, alternative text, and keyboard navigation.
+I implemented variant selection and WhatsApp messages containing the selected product and option. This lets visitors start an enquiry with those details already prepared.
 
-WhatsApp enquiries retain the selected product and variant to make the conversation easier. Unit and browser tests cover these flows, variant selection, and navigation across devices.
+The link opens a conversation; it does not confirm availability, reserve products, or record a purchase on the website.
 
-## Images and catalogue growth
+## Technical decisions
 
-Images are kept alongside the site, a simple approach for a small catalogue that changes infrequently. The limitation is that adding or replacing files requires updating and redeploying the project.
+- **Separate presentation from data access.** The catalogue uses Supabase and a data-access layer to retrieve products, categories, variants, and images.
+- **Prepare each page for search engines and shared links.** I implemented metadata, canonical URLs, a sitemap, and structured data. Filtered and paginated pages have specific indexing rules.
+- **Adapt images to the screen.** The interface uses image components with responsive sizing and lazy loading where appropriate.
 
-If the catalogue grows, the planned next step is to move images to Supabase Storage and add an admin panel to manage products and photographs without new deployments, with file validation and image size optimisation.
+## Testing and maintenance
+
+The repository includes unit and browser tests for navigation, variant selection, enquiry messages, and catalogue behaviour across screen sizes. It also contains accessibility and keyboard-navigation checks.
+
+Adapting the website into a catalogue included removing transactional-flow dependencies from the public website’s operation.
+
+## Current scope
+
+Fira Estudio is a digital showcase with manual contact. The website presents products and supports enquiries; availability and order details are confirmed directly with the business.

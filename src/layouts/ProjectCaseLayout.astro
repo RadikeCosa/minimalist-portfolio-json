@@ -8,9 +8,12 @@ import { projectPresentation } from "@/content/projects";
 import type { Projects } from "@/cv";
 
 interface ProjectCaseFrontmatter {
-  presentation?: "product";
+  presentation?: "product" | "editorial";
   title: string;
   description?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  repositoryLabel?: string;
   locale?: Language;
   alternateUrl?: string;
   role?: string;
@@ -31,7 +34,8 @@ interface ProjectCaseFrontmatter {
 }
 
 const frontmatter = (Astro.props.frontmatter ?? Astro.props) as ProjectCaseFrontmatter;
-const isProduct = frontmatter.presentation === "product";
+const isEditorial = frontmatter.presentation === "editorial";
+const isProduct = frontmatter.presentation === "product" || isEditorial;
 const coverSize = frontmatter.coverImage ? imageDimensions[frontmatter.coverImage] : undefined;
 const currentLang = frontmatter.locale || getLangFromUrl(Astro.url);
 const isEnglish = currentLang === "en";
@@ -40,9 +44,9 @@ const project = (projects as Projects[]).find(project => project.caseStudyUrl?.r
 const presentation = project ? projectPresentation[project.id] : undefined;
 const accent = presentation?.color ?? "neutral";
 const accentColor = accent === "neutral" ? "ink" : accent;
-const pageTitle = isEnglish
+const pageTitle = frontmatter.seoTitle || (isEnglish
   ? `${frontmatter.title} | Ramiro Nicolás Cosa`
-  : `${frontmatter.title} | Ramiro Nicolás Cosa`;
+  : `${frontmatter.title} | Ramiro Nicolás Cosa`);
 const backHref = isEnglish ? "/en/#projects" : "/#projects";
 const backLabel = isEnglish ? "Back to projects" : "Volver a proyectos";
 const metaItems = [frontmatter.role, frontmatter.period].filter(Boolean);
@@ -54,7 +58,7 @@ const externalLinks = [
   },
   frontmatter.repository && {
     href: frontmatter.repository,
-    label: isEnglish ? "Source" : "Código",
+    label: frontmatter.repositoryLabel || (isEnglish ? "Source" : "Código"),
     icon: "github" as const,
   },
 ].filter(Boolean) as Array<{ href: string; label: string; icon: "external" | "github" }>;
@@ -62,12 +66,13 @@ const externalLinks = [
 
 <Layout
   title={pageTitle}
-  description={frontmatter.description}
+  description={frontmatter.seoDescription || frontmatter.description}
   lang={currentLang}
   alternateUrl={frontmatter.alternateUrl}
   isProject
+  editorial={isEditorial}
 >
-  <main tabindex="-1" id="main-content" class:list={["reading-page", "case-page", { "case-product": isProduct }]} style={`--case-accent: var(--${accentColor}); --case-heading: var(--${accent === "yellow" ? "ink" : accentColor}); --case-on-accent: var(--${accent === "yellow" ? "ink" : "paper"});`}>
+  <main tabindex="-1" id="main-content" class:list={["reading-page", "case-page", { "case-product": isProduct, "editorial-case": isEditorial, "stage-one-block": isEditorial }]} style={`--case-accent: var(--${accentColor}); --case-heading: var(--${accent === "yellow" ? "ink" : accentColor}); --case-on-accent: var(--${accent === "yellow" ? "ink" : "paper"});`}>
     <nav class="back no-print" aria-label={isEnglish ? "Project navigation" : "Navegación de proyecto"}>
       <a href={backHref}><ActionIcon name="back" />{backLabel}</a>
     </nav>
@@ -141,8 +146,15 @@ const externalLinks = [
 
       <footer class="case-footer no-print">
         <nav aria-label={isEnglish ? "Next steps" : "Siguientes pasos"}>
-          <a href={isEnglish ? "/en/#contact" : "/#contact"}><ActionIcon name="email" />{isEnglish ? "Contact" : "Contacto"}</a>
-          <a href={backHref}><ActionIcon name="back" />{isEnglish ? "Back to projects" : "Volver a proyectos"}</a>
+          {isEditorial ? <>
+            {frontmatter.website && <a href={frontmatter.website} target="_blank" rel="noopener noreferrer">{frontmatter.websiteLabel}<ActionIcon name="external" /><span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>}
+            {!frontmatter.website && frontmatter.repository && <a href={frontmatter.repository} target="_blank" rel="noopener noreferrer">{frontmatter.repositoryLabel || (isEnglish ? "Source" : "Código")}<ActionIcon name="github" /><span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>}
+            <a href={backHref}><ActionIcon name="back" />{backLabel}</a>
+            <a href={isEnglish ? "/en/#contact" : "/#contact"}><ActionIcon name="email" />{isEnglish ? "Contact" : "Contacto"}</a>
+          </> : <>
+            <a href={isEnglish ? "/en/#contact" : "/#contact"}><ActionIcon name="email" />{isEnglish ? "Contact" : "Contacto"}</a>
+            <a href={backHref}><ActionIcon name="back" />{backLabel}</a>
+          </>}
         </nav>
       </footer>
     </article>

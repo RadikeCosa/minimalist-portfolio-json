@@ -1,0 +1,40 @@
+---
+import type { Language } from "@/i18n/types";
+import type { Projects } from "@/cv";
+interface Props { lang: Language; project: Projects }
+const { lang, project } = Astro.props;
+const en = lang === "en";
+const copy = en ? {
+  builtLabel: "What I built", built: "A private platform for organizing chores, meals, shopping, and other family activities in one shared space.",
+  contributionLabel: "My contribution", contribution: "I designed the experience and implemented the interface, data model, family profiles, and access rules.",
+  technologies: "Technologies", statusLabel: "Status", status: "Private family platform · PWA support",
+  case: "Read case study", live: "Open Family Utils", access: "The family tools require authorization.",
+} : {
+  builtLabel: "Qué construí", built: "Una plataforma privada para organizar tareas, comidas, compras y otras actividades familiares desde un mismo espacio.",
+  contributionLabel: "Mi aporte", contribution: "Diseñé la experiencia e implementé la interfaz, el modelo de datos, los perfiles familiares y las reglas de acceso.",
+  technologies: "Tecnologías", statusLabel: "Estado", status: "Plataforma familiar privada · Soporte PWA",
+  case: "Ver caso de estudio", live: "Abrir Family Utils", access: "Las herramientas familiares requieren autorización.",
+};
+---
+<article class="family-utils-project game-project stage-one-block editorial-row" aria-labelledby="name-family-utils">
+  <span class="editorial-margin project-index" aria-hidden="true">02</span>
+  <div class="game-project-body">
+    <h3 id="name-family-utils">Family Utils</h3>
+    <div class="game-project-layout">
+      <div class="game-project-image"><img src={project.image} alt="" width="1440" height="1111" loading="lazy" decoding="async" /></div>
+      <div class="game-project-copy">
+        <dl>
+          <div><dt>{copy.builtLabel}</dt><dd>{copy.built}</dd></div>
+          <div><dt>{copy.contributionLabel}</dt><dd>{copy.contribution}</dd></div>
+          <div><dt>{copy.technologies}</dt><dd><ul class="game-project-stack">{project.highlights.map(technology => <li translate="no">{technology}</li>)}</ul></dd></div>
+          <div><dt>{copy.statusLabel}</dt><dd class="game-project-status">{copy.status}</dd></div>
+        </dl>
+        <nav class="game-project-links" aria-label={en ? "Project links" : "Enlaces del proyecto"}>
+          <a class="stage-link" href={project.caseStudyUrl}>{copy.case}<span aria-hidden="true">↗</span></a>
+          <a class="stage-link" href={project.url} target="_blank" rel="noopener noreferrer">{copy.live}<span aria-hidden="true">↗</span><span class="sr-only">{en ? " (opens in a new tab)" : " (abre una pestaña nueva)"}</span></a>
+        </nav>
+        <p class="family-utils-access-note">{copy.access}</p>
+      </div>
+    </div>
+  </div>
+</article>

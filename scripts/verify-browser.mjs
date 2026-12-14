@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const baseURL = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4323';
 const output = process.env.QA_OUTPUT || '/tmp/bauhaus-browser-qa';
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
-const paths = ['/', '/en/', '/sobre-mi/', '/en/about/', '/proyectos/plataforma-clinica/', '/en/projects/clinical-platform/', '/proyectos/landing-kinesiologia/', '/en/projects/home-rehabilitation-landing/', '/proyectos/juegos-familiares/', '/en/projects/family-games/', '/proyectos/fira-estudio/', '/en/projects/fira-estudio/', '/proyectos/family-utils/', '/en/projects/family-utils/'];
+const paths = ['/', '/en/', '/sobre-mi/', '/en/about/', '/proyectos/plataforma-clinica/', '/en/projects/clinical-platform/', '/proyectos/landing-kinesiologia/', '/en/projects/home-rehabilitation-landing/', '/proyectos/juegos-familiares/', '/en/projects/family-games/', '/proyectos/family-utils/', '/en/projects/family-utils/', '/proyectos/fira-estudio/', '/en/projects/fira-estudio/'];
 const widths = [360, 390, 768, 1024, 1440];
 const failures = [];
 const results = [];
@@ -52,10 +52,10 @@ try {
             let node;
             while((node=walker.nextNode())) { const start=node.textContent.toLowerCase().indexOf(word); if(start>=0) {const range=document.createRange();range.setStart(node,start);range.setEnd(node,start+word.length);return range.getClientRects().length===1;} }
             return false;
-          }, path === '/' ? 'desarrollo' : 'development');
+          }, path === '/' ? 'desarrollador' : 'developer');
           if (!wordFits) failures.push(`${path}: long hero word wraps with Archivo`);
         }
-        const targets = await page.locator('.site-header a, .button, .contact-links a, .case-links a, .case-footer a').evaluateAll(els => els.filter(el => el.getBoundingClientRect().height < 44).map(el => el.textContent));
+        const targets = await page.locator('.site-header a, .button, .stage-button, .stage-link, .contact-links a, .case-links a, .case-footer a').evaluateAll(els => els.filter(el => el.getBoundingClientRect().height < 44).map(el => el.textContent));
         if (targets.length) failures.push(`${path}: touch targets ${targets.join(', ')}`);
         const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
         for (const violation of accessibility.violations) failures.push(`${path}: axe ${violation.id}: ${violation.nodes.map(n=>n.target.join(' ')).join(', ')}`);
@@ -96,7 +96,7 @@ try {
         if(start>=0) { const range=document.createRange();range.setStart(node,start);range.setEnd(node,start+word.length);return range.getClientRects().length===1; }
       }
       return false;
-    }, path === '/' ? 'desarrollo' : 'development');
+    }, path === '/' ? 'desarrollador' : 'developer');
     if (!wordFits) failures.push(`${path}: long hero word wraps with fallback font`);
     await page.unroute('**/*.woff2');
   }
@@ -111,23 +111,24 @@ try {
     await expect.poll(() => navLink.evaluate(el => getComputedStyle(el,'::after').transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
   } catch { failures.push('navigation: hover underline does not become visible'); }
   if (await navLink.evaluate(el => getComputedStyle(el).textDecorationLine) !== 'none') failures.push('navigation: duplicate underline on hover');
-  const card = page.locator('.project-card').first();
+  const card = page.locator('.game-project').first();
   await page.emulateMedia({reducedMotion:'reduce'}); await card.hover();
   if (await card.evaluate(el=>getComputedStyle(el).transform) !== 'none') failures.push('reduced motion: project card still moves');
-  if (await card.locator('.project-cta span').evaluate(el=>getComputedStyle(el).transform) !== 'none') failures.push('reduced motion: project arrow still moves');
+  if (await card.locator('.stage-link span').first().evaluate(el=>getComputedStyle(el).transform) !== 'none') failures.push('reduced motion: project arrow still moves');
   if (await navLink.evaluate(el=>getComputedStyle(el,'::after').transitionDuration) !== '0s') failures.push('reduced motion: navigation underline still animates');
-  const focus = page.locator('.button').first(); await focus.focus();
+  const focus = page.locator('.stage-button').first(); await focus.focus();
   if (await focus.evaluate(el => getComputedStyle(el).outlineStyle) === 'none') failures.push('missing keyboard focus outline');
   await page.emulateMedia({media:'print'});
   if (await page.locator('.site-header').isVisible()) failures.push('print: header should be hidden');
   if (await page.locator('.site-frame').evaluate(el=>getComputedStyle(el).boxShadow) !== 'none') failures.push('print: frame shadow remains');
-  if (await page.locator('.project-heading').first().evaluate(el=>getComputedStyle(el).color) !== 'rgb(18, 18, 18)') failures.push('print: project headings need dark text without backgrounds');
+  const printHeadings = await page.locator('#projects h3').evaluateAll(els => els.map(el => getComputedStyle(el).color));
+  if (printHeadings.some(color => color !== 'rgb(32, 41, 35)')) failures.push('print: project headings need dark text without backgrounds');
   await page.pdf({path:join(output,'home-print.pdf'),format:'A4',printBackground:false});
   // Touch devices should never acquire a hover transform after tapping and releasing.
   const touch = await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
   const touchPage = await touch.newPage(); await touchPage.goto(baseURL);
-  await touchPage.locator('.button').first().tap();
-  try { await expect(touchPage.locator('.button').first()).toHaveCSS('transform', 'none', {timeout:1000}); } catch { failures.push('touch: sticky hover transform after active transition'); }
+  await touchPage.locator('.stage-button').first().tap();
+  try { await expect(touchPage.locator('.stage-button').first()).toHaveCSS('transform', 'none', {timeout:1000}); } catch { failures.push('touch: sticky hover transform after active transition'); }
   await touch.close();
   const cold = await browser.newContext({ viewport: { width:360, height:900 } });
   const coldPage = await cold.newPage();

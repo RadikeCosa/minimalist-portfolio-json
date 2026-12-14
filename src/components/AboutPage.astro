@@ -4,124 +4,104 @@ import type { Language } from "@/i18n/types";
 import Layout from "@/layouts/Layout.astro";
 import ActionIcon from "@/components/ActionIcon.astro";
 
-interface Props {
-  lang: Language;
-  title: string;
-  description: string;
-  alternateUrl: string;
-}
-
+interface Props { lang: Language; title: string; description: string; alternateUrl: string }
 const { lang, title, description, alternateUrl } = Astro.props;
 const content = getAboutContent(lang);
 const homeHref = lang === "en" ? "/en/" : "/";
-const projectsHref = `${homeHref}#projects`;
-const contactHref = `${homeHref}#contact`;
-const cvHref = lang === "en"
-  ? "/cv/CV_Ramiro_Nicolas_Cosa_EN.pdf"
-  : "/cv/CV_Ramiro_Nicolas_Cosa.pdf";
-const languages = content.languages.split(" · ");
+const cvHref = lang === "en" ? "/cv/CV_Ramiro_Nicolas_Cosa_EN.pdf" : "/cv/CV_Ramiro_Nicolas_Cosa.pdf";
 ---
-
-<Layout
-  title={title}
-  description={description}
-  lang={lang}
-  alternateUrl={alternateUrl}
-  isProfile
->
-  <main tabindex="-1" id="main-content" class="reading-page about-page">
+<Layout title={title} description={description} lang={lang} alternateUrl={alternateUrl} isProfile editorial>
+  <main tabindex="-1" id="main-content" class="reading-page about-page stage-one-block">
     <nav class="back no-print" aria-label={lang === "en" ? "Portfolio navigation" : "Navegación del portfolio"}>
-      <a href={homeHref}>{content.back}</a>
+      <a class="stage-link" href={homeHref}><ActionIcon name="back" />{content.back}</a>
     </nav>
-
-    <article class="reading-article about-article">
-      <header class="about-header">
-        <div class="about-heading">
-          <h1><span class="decorative-title">{content.title}<span class="title-stop" aria-hidden="true">.</span></span></h1>
+    <article class="about-article">
+      <header class="about-header editorial-row">
+        <span class="editorial-margin" aria-hidden="true"></span>
+        <div class="about-body">
+          <h1>{content.title}</h1>
           <p class="profile-label">{content.profile}</p>
-        </div>
-        <div class="copy intro">
-          {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+          <div class="intro copy">{content.intro.map(paragraph => <p>{paragraph}</p>)}</div>
         </div>
       </header>
-
-      <section class="about-section experience-section" id="experience">
-        <h2><span class="decorative-title">{content.backgroundTitle}</span></h2>
-        <div class="copy">
-          <p>{content.background}</p>
+      <section class="about-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">{content.backgroundTitle}</h2>
+        <div class="background-list">
+          {content.background.map(item => <div class="background-item editorial-row">
+            <span class="editorial-margin">{item.period}</span>
+            <div class="copy"><h3>{item.title}</h3><p>{item.text}</p></div>
+          </div>)}
         </div>
       </section>
-
-      <section class="about-section current-section" id="current">
-        <h2><span class="decorative-title">{content.currentTitle}</span></h2>
-        <div class="copy">
-          <p>{content.current}</p>
-          <aside class="ai-note" aria-labelledby="ai-title">
-            <h3 id="ai-title"><span class="decorative-title">{content.aiTitle}</span></h3>
-            <p>{content.ai}</p>
-          </aside>
-        </div>
+      <section class="about-section" id="current" aria-labelledby="current-title">
+        <h2 id="current-title">{content.currentTitle}</h2>
+        <div class="copy aligned-copy">{content.current.map(paragraph => <p>{paragraph}</p>)}</div>
       </section>
-
-      <section class="about-section languages-section" id="languages">
-        <h2><span class="decorative-title">{content.languagesTitle}</span></h2>
-        <ul class="languages" aria-label={content.languagesTitle}>
-          {languages.map((language) => {
-            const [name, level] = language.split(" — ");
-            return <li><span class="language-name" translate="no">{name}</span><span class="language-level" translate="no">{level}</span></li>;
-          })}
+      <section class="about-section" id="languages" aria-labelledby="languages-title">
+        <h2 id="languages-title">{content.languagesTitle}</h2>
+        <ul class="languages aligned-copy">
+          {content.languages.map(language => <li><strong>{language.name}:</strong> {language.level}</li>)}
         </ul>
       </section>
-
-      <nav class="actions no-print" aria-label={content.actionsLabel}>
-        <a class="button button-primary" href={cvHref} download><ActionIcon name="download" />{content.cv}</a>
-        <a class="text-link" href={projectsHref}><ActionIcon name="projects" />{content.projects}</a>
-        <a class="text-link" href={contactHref}><ActionIcon name="email" />{content.contact}</a>
+      <section class="about-section" id="looking" aria-labelledby="looking-title">
+        <h2 id="looking-title">{content.lookingTitle}</h2>
+        <p class="aligned-copy">{content.looking}</p>
+      </section>
+      <nav class="actions aligned-copy no-print" aria-label={content.actionsLabel}>
+        <a class="stage-button stage-button-primary" href={cvHref} download><ActionIcon name="download" />{content.cv}</a>
+        <a class="stage-link" href={`${homeHref}#projects`}><ActionIcon name="projects" />{content.projects}</a>
+        <a class="stage-link" href={`${homeHref}#contact`}><ActionIcon name="email" />{content.contact}</a>
       </nav>
     </article>
   </main>
-
 </Layout>
-
 <style>
-  .about-page { --reading-width: 1104px; }
-  .about-article { gap: 64px; }
-  .about-header { display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: 56px; align-items: start; padding-bottom: 56px; border-bottom: 4px solid var(--ink); }
-  .about-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
-  h1 { font-size: clamp(56px,7vw,96px); font-weight: 900; line-height: .95; letter-spacing: -.045em; text-transform: uppercase; }
-  .title-stop { color: var(--red); }
-  .profile-label { border-left: 4px solid var(--ink); padding: 12px 16px; background: var(--yellow); font-size: 13px; line-height: 1.5; font-weight: 700; }
-  .intro { max-width: 65ch; }
-  .intro p:first-child { font-size: clamp(20px,1.65vw,24px); line-height: 1.55; font-weight: 600; }
-  .about-article > .about-section { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,8fr); gap: 48px; }
-  .about-section h2 { font-size: clamp(28px,2.6vw,36px); }
-  .current-section h2 { color: var(--blue); }
-  .experience-section h2 { color: var(--red); }
-  .ai-note { border-left: 4px solid var(--blue); padding: 4px 0 4px 24px; margin-top: 12px; }
-  .ai-note h3 { font-size: 17px; margin-bottom: 12px; }
-  .languages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
-  .languages li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
-  .language-name { font-size: 18px; font-weight: 800; }
-  .language-level { font-size: 14px; line-height: 1.6; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; border-top: 4px solid var(--ink); padding-top: 32px; }
-  .actions .text-link { gap: 8px; font-size: 14px; }
-  @media (width < 1024px) {
-    .about-header { grid-template-columns: 1fr; gap: 32px; padding-bottom: 32px; }
-    .about-heading { gap: 24px; }
-    .about-article > .about-section { grid-template-columns: 1fr; gap: 28px; }
+  .about-page { padding: 40px 40px 64px; color: #202923; }
+  .about-page .back { margin: 0 0 40px 136px; }
+  .about-article { display: flex; flex-direction: column; gap: 40px; }
+  .about-body { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .about-header .editorial-margin { margin-top: 8px; }
+  h1,h2,h3 { color: #202923; }
+  .about-page .back a::after { display: none; }
+  h1 { font-size: clamp(40px,4.5vw,62px); line-height: 1.1; font-weight: 600; text-transform: none; letter-spacing: -.045em; }
+  .profile-label { color: #205c45; font-size: 15px; line-height: 1.6; font-weight: 500; }
+  .copy { display: flex; flex-direction: column; gap: 20px; }
+  .intro { max-width: 60ch; font-size: 18px; line-height: 1.65; }
+  .about-section { padding-top: 28px; border-top: 1px solid #c8d1c9; }
+  h2 { max-width: 800px; margin: 0 0 24px 136px; font-size: 28px; font-weight: 600; line-height: 1.25; text-transform: none; letter-spacing: -.025em; }
+  h3 { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 600; text-transform: none; }
+  .background-list { display: flex; flex-direction: column; gap: 32px; }
+  .background-item .copy { max-width: 800px; gap: 12px; }
+  .about-section p,.languages { font-size: 17px; line-height: 1.65; }
+  .aligned-copy { margin-left: 136px; max-width: 800px; }
+  .languages { display: grid; gap: 12px; padding: 0; list-style: none; }
+  .languages strong { font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 28px; border-top: 1px solid #c8d1c9; }
+  .about-page a { min-width: 44px; min-height: 44px; }
+  @media (width < 1000px) and (width >= 768px) {
+    .editorial-row { grid-template-columns: 72px minmax(0,1fr); gap: 24px; }
+    .about-page .back,h2,.aligned-copy { margin-left: 96px; }
   }
   @media (width < 768px) {
-    .about-article { gap: 40px; }
-    .languages { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 20px; }
-    .ai-note { padding-left: 16px; }
+    .about-page { padding: 20px 24px 48px; }
+    .about-page .back { margin: 0 0 28px; }
+    .about-article { gap: 32px; }
+    .about-header { grid-template-columns: 1fr; gap: 16px; }
+    .about-header .editorial-margin { width: 48px; margin: 0; padding: 0; }
+    .background-item { grid-template-columns: 1fr; gap: 12px; }
+    .background-item .editorial-margin { width: fit-content; min-width: 72px; }
+    .about-body { gap: 20px; }
+    .intro { font-size: 17px; line-height: 1.6; }
+    h2 { margin-left: 0; font-size: 25px; }
+    .aligned-copy { margin-left: 0; }
   }
   @media print {
-    .about-page { --reading-width: 760px; }
-    .about-header,.about-article > .about-section { grid-template-columns: 1fr; gap: 24px; }
-    .about-article { gap: 32px; }
-    h1 { font-size: 48px; }
-    .profile-label { background: var(--paper); }
-    h2 { color: var(--ink) !important; }
-    .ai-note { border-color: var(--ink); }
+    .about-page { padding: 0; }
+    .about-header,.background-item { grid-template-columns: 1fr; gap: 12px; }
+    .editorial-margin { display: none; }
+    .background-item .editorial-margin { display: block; }
+    h2,.aligned-copy { margin-left: 0; }
+    h1 { font-size: 40px; }
+    h2,h3 { break-after: avoid; }
   }
 </style>

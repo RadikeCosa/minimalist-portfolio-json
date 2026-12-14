@@ -1,131 +1,88 @@
 ---
 layout: "../../layouts/ProjectCaseLayout.astro"
-presentation: "product"
+presentation: "editorial"
 title: "Family Utils"
-description: "Un conjunto de aplicaciones para organizar tareas, comidas, compras y actividades familiares desde un mismo espacio compartido."
+description: "Una plataforma de herramientas familiares con perfiles, permisos y datos compartidos, desarrollada con Next.js, TypeScript y PostgreSQL."
 locale: "es"
 alternateUrl: "/en/projects/family-utils/"
-role: "Diseño de producto, arquitectura e implementación full stack"
-status: "Siete aplicaciones · PWA en producción"
+role: "Diseño de producto y desarrollo full stack"
+status: "Plataforma familiar privada · Soporte PWA"
 stack:
   - "Next.js"
   - "React"
   - "TypeScript"
-  - "PostgreSQL · Neon"
+  - "CSS Modules"
+  - "PostgreSQL"
   - "Drizzle"
   - "Better Auth"
 website: "https://family-utils-umber.vercel.app/"
-websiteLabel: "Ver Family Utils"
-coverImage: "/case-studies/family-utils/cover.webp"
-coverImageAlt: "Inicio de Family Utils en una captura de demostración con datos ficticios."
-coverImageCaption: "Inicio de la plataforma. Captura de demostración con datos ficticios."
+websiteLabel: "Abrir Family Utils"
+coverImage: "/case-studies/family-utils/home-test.png"
+coverImageAlt: "Inicio de Family Utils con una familia ficticia de prueba y el catálogo de aplicaciones."
+coverImageCaption: "Captura local de prueba con datos ficticios."
 ---
 
-## Un mismo espacio para lo cotidiano
+## Un espacio común para lo cotidiano
 
-Family Utils reúne herramientas familiares que suelen quedar repartidas entre mensajes, notas y listas. Los perfiles permiten compartir el espacio y definir permisos según cada aplicación. La interfaz está pensada primero para el teléfono.
+Desarrollé Family Utils para reunir herramientas que ayudan a organizar la vida familiar: repartir tareas, planificar comidas, compartir compras y consultar actividades desde un mismo lugar.
 
-## Siete aplicaciones para la familia
+Mi trabajo abarca la experiencia de uso, la interfaz, el modelo de datos y las reglas que determinan qué puede consultar o modificar cada integrante. La interfaz está pensada para el teléfono y adapta su navegación a pantallas más amplias.
 
-### Tareas y rutinas
+## Distintas herramientas, una navegación compartida
 
-Organizá las tareas del día, asigná responsabilidades y consultá rutinas e historial.
+La plataforma reúne utilidades con necesidades diferentes:
 
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/tasks-mobile.webp" alt="Captura de demostración de Tareas en Family Utils, con una tarea asignada a un integrante ficticio." width="390" height="844" loading="lazy" decoding="async" />
-  <figcaption>Tareas asignadas en una familia de demostración, con integrantes ficticios.</figcaption>
-</figure>
+- **Tareas y rutinas:** organización diaria, responsabilidades e historial.
+- **Menús, recetas y compras:** planificación de comidas, recetas compartidas y listas de compras. El paso de ingredientes a una lista permite revisar qué se va a incorporar antes de confirmar.
+- **Cinemateca:** una colección de películas con estados personales, valoraciones y filtros familiares.
+- **Galería:** organización de dibujos y colecciones, con controles de acceso para compartirlos.
+- **Deportes:** agendas, resultados y pronósticos familiares para River, UFC y Champions.
+- **Entrenamiento:** planificación personal, registro de sesiones y consulta del historial.
+- **Clima y cocina:** consulta del pronóstico y conversión de medidas, ingredientes y temperaturas.
 
-### Menús
+Cada utilidad conserva sus propias reglas. Las aplicaciones disponibles dependen de la configuración, y la navegación compartida permite pasar entre ellas conservando el contexto de cada recorrido.
 
-Propongan comidas y organicen las cuatro comidas diarias según la asistencia de cada integrante.
-
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/menus-mobile.webp" alt="Captura de demostración de Menús con las cuatro comidas diarias y asistencia familiar." width="390" height="2135" loading="lazy" decoding="async" />
-  <figcaption>Planificación de comidas y asistencia en datos de demostración.</figcaption>
-</figure>
-
-### Compras
-
-Compartí listas con la familia y asigná quién puede editarlas.
-
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/shopping-mobile.webp" alt="Captura de demostración de una lista de compras compartida." width="390" height="913" loading="lazy" decoding="async" />
-  <figcaption>Una lista familiar compartida para organizar las compras.</figcaption>
-</figure>
-
-### Biblioteca
-
-Reúnan libros, películas, música y otras obras; cada integrante puede guardar su propia mirada.
-
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/library-mobile.webp" alt="Captura de demostración de la Biblioteca familiar con una obra ficticia." width="390" height="967" loading="lazy" decoding="async" />
-  <figcaption>La biblioteca reúne obras y opiniones de los integrantes.</figcaption>
-</figure>
-
-### Cocina
-
-Convertí unidades, ingredientes y temperaturas; los cálculos se realizan en el dispositivo.
-
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/kitchen-mobile.webp" alt="Captura de demostración del conversor de medidas de Cocina." width="390" height="1334" loading="lazy" decoding="async" />
-  <figcaption>Conversión de medidas directamente en el dispositivo.</figcaption>
-</figure>
-
-### Deportes
-
-Consultá agendas, resultados y pronósticos familiares para River, UFC y Champions.
-
-<div class="family-utils-screens">
-  <figure class="case-cover case-cover--screen">
-    <img src="/case-studies/family-utils/sports-river-mobile.webp" alt="Captura de demostración de Deportes con la agenda de River." width="390" height="2189" loading="lazy" decoding="async" />
-    <figcaption>Agenda de River.</figcaption>
+<div class="family-utils-gallery">
+  <figure>
+    <img src="/case-studies/family-utils/recipe-test.png" alt="Receta ficticia Tarta de prueba en la interfaz móvil de Family Utils." width="390" height="900" loading="lazy" decoding="async" />
+    <figcaption>Receta de prueba en la interfaz móvil. Datos ficticios.</figcaption>
   </figure>
-  <figure class="case-cover case-cover--screen">
-    <img src="/case-studies/family-utils/sports-ufc-mobile.webp" alt="Captura de demostración de Deportes con una cartelera de UFC." width="390" height="2692" loading="lazy" decoding="async" />
-    <figcaption>Cartelera de UFC.</figcaption>
-  </figure>
-  <figure class="case-cover case-cover--screen">
-    <img src="/case-studies/family-utils/sports-champions-mobile.webp" alt="Captura de demostración de Deportes con partidos de Champions League." width="390" height="2286" loading="lazy" decoding="async" />
-    <figcaption>Partidos de Champions League.</figcaption>
+  <figure>
+    <img src="/case-studies/family-utils/cinemateca-test.png" alt="Cinemateca de una familia ficticia con la película de ejemplo Una película en familia." width="390" height="900" loading="lazy" decoding="async" />
+    <figcaption>Cinemateca en una sesión local de prueba. Datos ficticios.</figcaption>
   </figure>
 </div>
 
-La agenda y los resultados se administran como contenido curado; la app no sincroniza automáticamente proveedores deportivos.
+## Perfiles y permisos en el servidor
 
-### Entrenamiento
+Implementé la autenticación con Better Auth y la organización de los integrantes dentro de cada familia. Las operaciones comprueban identidad, pertenencia familiar y permisos en el servidor.
 
-Armá rutinas personales y registrá sesiones e historial.
+Esto permite distinguir información compartida, contenido personal y acciones de administración. Por ejemplo, una lista de compras puede tener editores definidos, mientras que los registros de entrenamiento pertenecen al ámbito personal de cada integrante.
 
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/training-mobile.webp" alt="Captura de demostración de Entrenamiento con una rutina ficticia." width="390" height="844" loading="lazy" decoding="async" />
-  <figcaption>Rutina e historial personal en una cuenta de demostración.</figcaption>
-</figure>
+## Cambios compartidos y concurrencia
 
-## Un espacio con perfiles y permisos
+Cuando varias personas usan una herramienta desde distintos dispositivos, el estado puede cambiar mientras alguien está editando.
 
-La gestión familiar reúne perfiles y permite organizar quién participa del espacio compartido.
+En Tareas implementé comprobaciones de versión: si el registro cambió desde que se abrió, la API informa el conflicto y requiere actualizar la información. Las transacciones agrupan operaciones relacionadas para guardar sus cambios de forma consistente.
 
-<figure class="case-cover case-cover--screen">
-  <img src="/case-studies/family-utils/family-mobile.webp" alt="Captura de demostración de la gestión de perfiles familiares ficticios." width="390" height="1381" loading="lazy" decoding="async" />
-  <figcaption>Perfiles de una familia ficticia usados para la demostración.</figcaption>
-</figure>
+Las consultas de tareas utilizan revisiones y ETags para comprobar si la lista necesita actualizarse. La sincronización se apoya en lecturas del estado guardado y en la detección de cambios.
 
-## Decisiones técnicas
+## Integraciones con un alcance definido
 
-Next.js App Router, React, TypeScript y CSS Modules; PostgreSQL 18 en Neon con Drizzle; Better Auth y despliegue en Vercel. Los permisos se validan en el servidor. Las transacciones y el control de versiones protegen los cambios concurrentes; las tareas se actualizan mediante revisiones y ETags. Playwright cubre recorridos móviles.
+El conversor de cocina realiza los cálculos en el dispositivo, con la página abierta, sin guardar las consultas. Puede utilizarse sin iniciar sesión.
 
-La biblioteca y Entrenamiento se habilitan mediante configuración de la aplicación. Cocina resuelve sus conversiones en el dispositivo. Deportes presenta datos curados en la plataforma.
+El módulo deportivo trabaja con contenido administrado en la plataforma. Aunque el repositorio conserva adaptadores para proveedores externos, su automatización está desactivada en el código actual.
 
-<figure class="case-cover">
-  <img src="/case-studies/family-utils/home-desktop.webp" alt="Captura de escritorio de la portada de Family Utils, con ejemplos familiares ficticios." width="1200" height="800" loading="lazy" decoding="async" />
-  <figcaption>Portada en escritorio. Todos los datos de estas capturas son ficticios y se prepararon para la demostración.</figcaption>
-</figure>
+La aplicación también incorpora consultas meteorológicas desde el servidor, con caché y tratamiento de respuestas incompletas o desactualizadas.
 
-Las capturas muestran la versión publicada y se tomaron en un entorno aislado con contenido de demostración.
+## Pruebas y evolución
 
-<style>
-  .family-utils-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  .family-utils-screens .case-cover--screen { width: 100%; }
-  @media (max-width: 767px) { .family-utils-screens { grid-template-columns: 1fr; } }
-</style>
+El repositorio incluye pruebas de reglas de negocio, integración con PostgreSQL y recorridos móviles con Playwright.
+
+La separación entre reglas, acceso a datos y presentación permite revisar cada utilidad según su alcance. Los cambios de esquema se conservan mediante migraciones, y las funciones que requieren activación se controlan desde el servidor.
+
+## Estado y acceso
+
+Family Utils es un proyecto familiar privado con soporte PWA. Los recorridos que consultan o guardan datos compartidos requieren conexión.
+
+El sitio incluye funciones públicas, como el conversor de cocina. Las herramientas que trabajan con información familiar requieren autorización; abrir el enlace no concede acceso a esos datos.
