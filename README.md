@@ -24,7 +24,7 @@ Historical portfolio screenshots belong in `public/<version-name>/`, alongside a
 
 Keep `main` as the production integration line and use short-lived feature branches for changes. Annotated `portfolio-vX.Y.Z` tags identify verified published commits; they do not replace deployment evidence. Existing historical branches are preserved. See [branches and release tags](docs/versionado.md).
 
-The clear-and-green redesign is local work on `feature/portfolio-claro-verde`. Ramiro approved its first visual stage on 13 December 2026; it has not been published. Ramiro also approved the capabilities, working approach, background and contact copy on 13 December 2026; those four sections are implemented locally. The [approval record](docs/portfolio-copy-stage-2.md) covers the subsequent cards, sections, five complete bilingual cases, About, footer, metadata, sharing images and CV copy. Those changes are implemented locally. See the [current review](docs/claro-verde-review.md) for evidence, limits and remaining external checks.
+The clear-and-green redesign was published with Ramiro’s authorization on 13 December 2026 (Argentina), through [PR #28](https://github.com/RadikeCosa/minimalist-portfolio-json/pull/28). All approved sections, five bilingual cases, About, metadata, sharing images and regenerated ES/EN CVs are live. The [approval record](docs/portfolio-copy-stage-2.md) preserves the reviewed copy. Production checks passed for fourteen routes, five viewport widths, accessibility, first-screen content, CV downloads and resource hashes. Consult the annotated `portfolio-v1.0.0` release tag for the exact verified production commit and deployment, and the [current review](docs/claro-verde-review.md) for evidence and limits.
 
 ## Development
 
@@ -63,6 +63,6 @@ npm run generate:cv
 
 Started from [midudev/minimalist-portfolio-json](https://github.com/midudev/minimalist-portfolio-json). The [September baseline](docs/portfolio-baseline-v2-2026-09.md) and [Bauhaus review](docs/bauhaus-review.md) are historical references. Current presentation and review criteria are described above and in [the clear-and-green review](docs/claro-verde-review.md).
 
-Family Utils is implemented locally as the second featured project, with approved ES/EN copy and a shared opt-in editorial case layout. Its image provenance is recorded in [`public/case-studies/family-utils/manifest.json`](public/case-studies/family-utils/manifest.json). These are synthetic local test artifacts, not production screenshots.
+Family Utils is published as the second featured project, with approved ES/EN copy and a shared opt-in editorial case layout. Its image provenance is recorded in [`public/case-studies/family-utils/manifest.json`](public/case-studies/family-utils/manifest.json). These are synthetic local test artifacts, not production screenshots.
 
 The five case studies and About use the approved ES/EN copy and editorial presentation. Original case URLs remain unchanged; Family Utils adds one route per language. No website, source repository or demo link was invented where unavailable.

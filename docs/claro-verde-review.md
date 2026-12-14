@@ -1,4 +1,4 @@
-# Portfolio claro y verde — revisión local
+# Portfolio claro y verde — revisión y publicación
 
 Estado al 13/12/2026. Esta es la revisión vigente del rediseño. Las guías Bauhaus y las líneas base de septiembre se conservan como antecedentes; no añaden aprobaciones ni condiciones nuevas a esta etapa.
 
@@ -50,3 +50,12 @@ El rediseño está conservado en el commit local `b4909e8` y los CV en `9239427`
 Ramiro autorizó la integración local. El merge `48577c6` incorpora la ascendencia del main remoto `2c928de` conservando exactamente el árbol aprobado de `091bf0d`; los once conflictos se resolvieron con el contenido ya revisado. Las doce imágenes históricas quedan en respaldo e historial y no se sirven en el nuevo sitio. Las tres capturas sintéticas aprobadas mantienen sus hashes.
 
 La compilación y validación estática de catorce rutas y la comprobación focal de Family Utils se repitieron tras el merge. No se repitió toda la auditoría de navegador: el árbol del merge es idéntico al ya auditado. El cierre siguiente solo cambia documentación. No hubo push, integración en main, etiquetas ni publicación.
+
+
+## Actualización posterior: publicación autorizada — 13/12/2026
+
+Ramiro autorizó publicar y ordenar Git. El PR #28 se integró después de pasar CI y la vista previa. Vercel publicó el rediseño en `https://ramirocosa.is-a.dev/`; las catorce rutas, CV y recursos coinciden byte por byte con el build aprobado. Las doce capturas antiguas no se sirven (404). La revisión de navegador completa y los controles del primer pantallazo se repitieron contra el dominio productivo sin fallos. Este estado sustituye las menciones anteriores a contenido exclusivamente local o autorización pendiente, conservadas como historial de las etapas.
+
+El cierre documental siguiente no altera el sitio. El commit y despliegue definitivos se registran en la etiqueta anotada `portfolio-v1.0.0` tras comprobarlos. Main queda como línea de producción y los cambios previos se conservan en una rama local separada; véase [versionado](versionado.md). Evidencia: `laburo/artifacts/portfolio-publicacion-2026-12-13`.
+
+Los pendientes propios de esta publicación —autorización, inspección GitHub/Vercel, URLs públicas nuevas y etiqueta verificable— se resuelven en el cierre de publicación. Continúan sin comprobar manualmente el destino de LinkedIn y el render/caché de las vistas previas sociales en plataformas externas. No se atribuyen pruebas físicas con lectores de pantalla ni nuevas mediciones de rendimiento.

@@ -53,7 +53,7 @@ Los datos de comprobación se guardan en la anotación y en la evidencia de la p
 
 Antes de crearla, verificar que el SHA existe, pertenece al historial de `main` y es el que sirve producción, que no hay cambios pendientes necesarios para esa versión y que el nombre no existe. Crear una etiqueta anotada sobre ese SHA, nunca sobre un HEAD implícito. Si se publica en remoto, enviar únicamente la etiqueta concreta, no todas las etiquetas locales.
 
-No se incluyen comandos de publicación listos para ejecutar porque aún no hay un SHA de publicación ni una versión asignados a este rediseño.
+La etiqueta anotada de cada publicación es la fuente del SHA verificado y de la evidencia del despliegue. No usar un HEAD implícito al crear etiquetas.
 
 ## Historial y recuperación
 
@@ -96,3 +96,16 @@ Ramiro autorizó expresamente conciliar ese historial localmente, conservar el d
 Commit de integración: `48577c62a120f79a71ac9940c502367e0adc92eb`, con padres `091bf0d7d780a3e65a9ec6b390b5aa4ee2df5c0d` y `2c928de6dc7266f0f843ab36db0f5534c7ada243`. Su árbol coincide exactamente con el rediseño aprobado previo; las tres capturas sintéticas de Family Utils permanecen y las doce antiguas no se sirven en la vista local nueva. El historial remoto, incluido9b605cf, se conserva como ascendencia, sin restaurar su contenido público anterior.
 
 El respaldo de las doce imágenes y sus hashes está en `laburo/artifacts/portfolio-preparacion-integracion-2026-12-13`; el resultado y validaciones en `laburo/artifacts/portfolio-integracion-local-2026-12-13`. Main local y los archivos previos del checkout original se preservan. La autorización cubrió integración local: no se hizo push, merge en main, etiqueta o publicación. Un commit documental posterior registra este estado.
+
+
+## Publicación autorizada y cierre de Git — 13/12/2026
+
+Ramiro autorizó publicar el portfolio y ordenar Git. El [PR #28](https://github.com/RadikeCosa/minimalist-portfolio-json/pull/28) pasó las verificaciones de push y pull request y se integró en main mediante merge, conservando todos los commits de desarrollo e integración. El primer despliegue productivo de esta publicación fue `dpl_Fo9KL4PjpUHAwUnwSVHCJd2PsEhW`, SHA `5116705899866def20767b99d61746403d993d22`, comprobado READY y con el alias `ramirocosa.is-a.dev`.
+
+Se comprobaron en el dominio público catorce páginas y sus bytes contra el build aprobado, dos PDF, dos imágenes sociales, tres capturas sintéticas y el sitemap. Las doce capturas antiguas respondieron 404. También pasaron la revisión completa de navegador en cinco anchos y la comprobación específica del inicio a 1440×900 y 390×844 en ES/EN. El cierre documental posterior no modifica código ni recursos públicos; la etiqueta anotada `portfolio-v1.0.0` identifica el commit final cuyo despliegue se verifica después de ese cierre.
+
+Los cuatro archivos pendientes del checkout original se guardaron sin modificaciones en la rama **local** `archive/local-pending-pre-claro-verde-20261213`, commit `3947d9c21f9fb1550c82eba9fa9fcacc9559affd`, además del respaldo en laburo. No se mezclaron ni publicaron como cambios nuevos. Main local se actualizó mediante avance directo.
+
+Se conserva `bauhaus`, `archive/editorial-plex`, `dev` y la rama histórica de Family Utils. `dev` no es una etapa obligatoria ni se sincroniza artificialmente con main. Una vez verificada la publicación, se cierra únicamente `feature/portfolio-claro-verde`, ya integrada; el worktree de revisión puede quedar en el commit de la versión, sin cambios pendientes. Los futuros cambios parten de main y usan una nueva rama temporal.
+
+Evidencia y capturas: `laburo/artifacts/portfolio-publicacion-2026-12-13`. La anotación de la etiqueta registra el SHA y el despliegue final para evitar autorreferencias en este documento. Se mantienen como límites la comprobación manual de LinkedIn (HTTP 999 en automatización) y las cachés de vistas previas sociales externas.
